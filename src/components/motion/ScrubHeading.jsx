@@ -1,52 +1,69 @@
-import { useEffect, useRef } from 'react'
-import { gsap } from 'gsap'
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+
+function ScrubWord({ progress, i, n, children, className = '', trailingSpace }) {
+  const from = (i / n) * 0.65
+  const to = Math.min(1, from + 0.35)
+  const y = useTransform(progress, [from, to], ['115%', '0%'])
+  const opacity = useTransform(progress, [from, to], [0, 1])
+
+  return (
+    <span className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
+      <motion.span className={`inline-block will-change-transform ${className}`} style={{ y, opacity }}>
+        {children}
+        {trailingSpace ? '\u00A0' : ''}
+      </motion.span>
+    </span>
+  )
+}
 
 export default function ScrubHeading({ lines = [], as: Tag = 'h2', className = '', wordClassName = '' }) {
   const ref = useRef(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 0.88', 'start 0.42'],
+  })
 
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) return
+  const n = Math.max(1, lines.flatMap((line) => line.split(' ')).length)
 
-    const words = el.querySelectorAll('[data-scrub-word]')
-    if (!words.length) return
+  if (reduce) {
+    return (
+      <Tag ref={ref} className={className}>
+        {lines.map((line, li) => (
+          <span key={li} className="block">
+            {line}
+          </span>
+        ))}
+      </Tag>
+    )
+  }
 
-    gsap.set(words, { yPercent: 115, opacity: 0 })
-    const ctx = gsap.context(() => {
-      gsap.to(words, {
-        yPercent: 0,
-        opacity: 1,
-        stagger: 0.06,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 88%',
-          end: 'top 42%',
-          scrub: 0.6,
-        },
-      })
-    }, el)
-
-    return () => ctx.revert()
-  }, [lines])
-
-  // fallback for reduced: plain render done via CSS, but we still output same markup
+  let idx = 0
   return (
     <Tag ref={ref} className={className}>
-      {lines.map((line, li) => (
-        <span key={li} className="block">
-          {line.split(' ').map((w, wi) => (
-            <span key={wi} className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
-              <span data-scrub-word className={`inline-block will-change-transform ${wordClassName}`}>
-                {w}
-                {wi < line.split(' ').length - 1 ? '\u00A0' : ''}
-              </span>
-            </span>
-          ))}
-        </span>
-      ))}
+      {lines.map((line, li) => {
+        const words = line.split(' ')
+        return (
+          <span key={li} className="block">
+            {words.map((w, wi) => {
+              const current = idx++
+              return (
+                <ScrubWord
+                  key={wi}
+                  progress={scrollYProgress}
+                  i={current}
+                  n={n}
+                  className={wordClassName}
+                  trailingSpace={wi < words.length - 1}
+                >
+                  {w}
+                </ScrubWord>
+              )
+            })}
+          </span>
+        )
+      })}
     </Tag>
   )
 }

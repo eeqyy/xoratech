@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 
 const INTERACTIVE = 'a, button, select, textarea, input, label, [role="button"], [data-cursor]'
+const TEXT_INPUT = 'input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]'
 const CREAM = '#FFFCFB'
 const BLUE = '#093FB4'
 
@@ -20,6 +21,7 @@ export default function PixelCursor() {
   const [hovering, setHovering] = useState(false)
   const [pressed, setPressed] = useState(false)
   const [hidden, setHidden] = useState(true)
+  const [overInput, setOverInput] = useState(false)
   const [color, setColor] = useState(CREAM)
 
   const x = useMotionValue(-100)
@@ -35,11 +37,16 @@ export default function PixelCursor() {
     if (!fine.matches || reduce.matches) return
     setEnabled(true)
 
-    const pickColor = (e) => {
-      const cx = e.clientX
-      const cy = e.clientY
+    let colorRaf = 0
+    let pendingPoint = null
+
+    const sampleColor = () => {
+      colorRaf = 0
+      if (!pendingPoint) return
+      const { cx, cy } = pendingPoint
+      pendingPoint = null
       const prev = lastRef.current
-      if (Math.abs(cx - prev.x) < 3 && Math.abs(cy - prev.y) < 3) return
+      if (Math.abs(cx - prev.x) < 12 && Math.abs(cy - prev.y) < 12) return
       lastRef.current.x = cx
       lastRef.current.y = cy
 
@@ -62,26 +69,26 @@ export default function PixelCursor() {
       x.set(e.clientX)
       y.set(e.clientY)
       setHidden(false)
-      pickColor(e)
+      const isText = Boolean(e.target?.closest?.(TEXT_INPUT))
+      setOverInput(isText)
+      setHovering(!isText && Boolean(e.target?.closest?.(INTERACTIVE)))
+      pendingPoint = { cx: e.clientX, cy: e.clientY }
+      if (!colorRaf) colorRaf = requestAnimationFrame(sampleColor)
     }
     const onLeave = () => setHidden(true)
     const onDown = () => setPressed(true)
     const onUp = () => setPressed(false)
-    const onOver = (e) => {
-      setHovering(!!e.target.closest?.(INTERACTIVE))
-    }
 
     window.addEventListener('mousemove', onMove, { passive: true })
     document.documentElement.addEventListener('mouseleave', onLeave)
-    document.documentElement.addEventListener('mousemove', onOver)
     document.documentElement.addEventListener('mousedown', onDown)
     document.documentElement.addEventListener('mouseup', onUp)
     document.documentElement.classList.add('has-custom-cursor')
 
     return () => {
+      cancelAnimationFrame(colorRaf)
       window.removeEventListener('mousemove', onMove)
       document.documentElement.removeEventListener('mouseleave', onLeave)
-      document.documentElement.removeEventListener('mousemove', onOver)
       document.documentElement.removeEventListener('mousedown', onDown)
       document.documentElement.removeEventListener('mouseup', onUp)
       document.documentElement.classList.remove('has-custom-cursor')
@@ -90,16 +97,16 @@ export default function PixelCursor() {
 
   if (!enabled) return null
 
-  const ringSize = hidden ? 0 : hovering ? (pressed ? 40 : 34) : 20
+  const hideCursor = hidden || overInput
+  const ringSize = hideCursor ? 0 : hovering ? (pressed ? 40 : 34) : 20
   const softColor = color === BLUE ? 'rgba(9,63,180,0.15)' : 'rgba(255,252,251,0.15)'
 
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[60]"
-      style={{ opacity: hidden ? 0 : 1, transition: 'opacity 0.2s ease' }}
+      style={{ opacity: hideCursor ? 0 : 1, transition: 'opacity 0.2s ease' }}
     >
-      {/* inner dot (instant) — color sampled from the backdrop */}
       <motion.div
         className="absolute left-0 top-0"
         style={{
@@ -113,7 +120,6 @@ export default function PixelCursor() {
           transition: 'background-color 0.15s linear',
         }}
       />
-      {/* outer pixel ring (spring lag) — same sampled color */}
       <motion.div
         className="absolute left-0 top-0"
         style={{

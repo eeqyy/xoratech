@@ -30,7 +30,7 @@ export default function Hero({ sectionRef }) {
       spot.style.opacity = '1'
     }
     const onLeave = () => { spot.style.opacity = '0' }
-    el.addEventListener('mousemove', onMove)
+    el.addEventListener('mousemove', onMove, { passive: true })
     el.addEventListener('mouseleave', onLeave)
     return () => {
       el.removeEventListener('mousemove', onMove)
@@ -69,7 +69,7 @@ export default function Hero({ sectionRef }) {
       {/* scan sweep beam */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-px bg-gradient-to-r from-transparent via-cream/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-px bg-gradient-to-r from-transparent via-pixel/45 to-transparent"
         style={{ animation: reduce ? 'none' : 'scan-sweep 4.2s ease-in-out infinite' }}
       />
       {/* ghost word behind */}
@@ -90,15 +90,17 @@ export default function Hero({ sectionRef }) {
         className="relative z-10 mx-auto w-full max-w-6xl px-4"
         style={reduce ? undefined : { scale: outScale, opacity: outOpacity }}
       >
-        <p className="font-pixel text-sm uppercase tracking-[0.32em] text-cream/60">
-          Xora Tech <span className="mx-3 text-cream/30">·</span> Web / App / Design<span className="animate-caret ml-1 inline-block h-3 w-2 translate-y-px bg-cream/60" />
+        <p className="inline-flex items-center gap-2 font-pixel text-sm uppercase tracking-[0.32em] text-cream/75">
+          <span aria-hidden="true" className="h-2 w-2 bg-pixel" />
+          Xora Tech <span className="mx-1 text-cream/35">·</span> Web / App / Design
+          <span className="animate-caret ml-1 inline-block h-3 w-2 translate-y-px bg-pixel/80" />
         </p>
 
         <MaskedTextPressure
           text="XORA"
           tag="h1"
           mediaType={reduce ? 'image' : 'video'}
-          src="/videos/header.mp4"
+          src={reduce ? '/videos/header-poster.jpg' : '/videos/header.mp4'}
           poster="/videos/header-poster.jpg"
           className="mx-auto mt-6 w-[min(100%,1100px)]"
           textScale={0.26}
@@ -111,7 +113,7 @@ export default function Hero({ sectionRef }) {
           trigger="view"
         />
 
-        <p className="mx-auto mt-7 max-w-2xl text-lg font-light leading-relaxed text-cream/70">
+        <p className="mx-auto mt-7 max-w-2xl text-lg font-light leading-relaxed text-cream/75">
           Kami merekayasa produk digital dari ide hingga diluncurkan — clean, cepat, dan presisi.
         </p>
 
@@ -120,7 +122,7 @@ export default function Hero({ sectionRef }) {
             <Link
               to="/kontak"
               data-cursor="Mulai"
-              className="group inline-flex items-center gap-2 border-2 border-cream bg-cream px-9 py-4 font-sans text-sm font-bold uppercase tracking-wide text-primary shadow-[2px_2px_0_0_#FFFCFB] transition-colors hover:bg-cream/90"
+              className="group inline-flex items-center gap-2 border-2 border-cream bg-cream px-9 py-4 font-sans text-sm font-bold uppercase tracking-wide text-primary shadow-[2px_2px_0_0_#3DF0C4] transition-colors hover:bg-cream/90"
             >
               <span className="relative">Mulai Proyek</span>
               <PixelArrow className="h-3.5 w-3.5 text-current transition-transform group-hover:translate-x-0.5" />

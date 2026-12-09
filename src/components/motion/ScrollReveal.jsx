@@ -21,9 +21,17 @@ export default function ScrollReveal({
   const start = delay
   const end = Math.min(1, delay + duration)
   const opacity = useTransform(scrollYProgress, [start, end], [0, 1])
-  const translateY = useTransform(scrollYProgress, [start, end], reduce ? 0 : y)
-  const scaleValue = useTransform(scrollYProgress, [start, end], reduce || scale === 1 ? 1 : scale)
-  const blurValue = useTransform(scrollYProgress, [start, end], reduce || !blur ? 0 : blur)
+  const translateY = useTransform(scrollYProgress, [start, end], [y, 0])
+  const scaleValue = useTransform(scrollYProgress, [start, end], [scale, 1])
+  const filterValue = useTransform(scrollYProgress, [start, end], (v) => {
+    if (!blur) return 'none'
+    const px = Math.max(0, (1 - v) * blur)
+    return px > 0.05 ? `blur(${px.toFixed(2)}px)` : 'none'
+  })
+
+  if (reduce) {
+    return <div className={className}>{children}</div>
+  }
 
   return (
     <motion.div
@@ -32,8 +40,8 @@ export default function ScrollReveal({
       style={{
         opacity,
         y: translateY,
-        scale: scaleValue,
-        filter: blur ? `blur(${blurValue}px)` : undefined,
+        scale: scale === 1 ? undefined : scaleValue,
+        filter: blur ? filterValue : undefined,
         willChange: 'transform, opacity',
       }}
     >

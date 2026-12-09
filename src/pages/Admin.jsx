@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   isSupabaseConfigured,
+  getAdminSession,
   signInAdmin,
   signOutAdmin,
   fetchMessages,
@@ -8,44 +9,74 @@ import {
   onAuthStateChange,
 } from '../lib/supabase'
 
+const statusBadgeStyles = {
+  new: 'border border-primary/40 bg-primary/10 text-primary',
+  read: 'border border-primary/20 bg-cream text-primary/70',
+  done: 'border border-primary bg-primary text-cream',
+}
+
 export default function AdminPage() {
   const [session, setSession] = useState(null)
+  const [checkingAuth, setCheckingAuth] = useState(isSupabaseConfigured)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [messages, setMessages] = useState([])
+  const [updatingId, setUpdatingId] = useState(null)
   const [statusFilter, setStatusFilter] = useState('all')
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChange((s) => setSession(s?.user ?? null))
+    if (!isSupabaseConfigured) return
+    let mounted = true
+    getAdminSession().then(({ session: current }) => {
+      if (!mounted) return
+      setSession(current?.user ?? null)
+      setCheckingAuth(false)
+    })
+    const unsubscribe = onAuthStateChange((s) => {
+      setSession(s?.user ?? null)
+      setCheckingAuth(false)
+    })
     return () => {
-      if (unsubscribe) unsubscribe()
+      mounted = false
+      unsubscribe?.()
     }
   }, [])
 
   useEffect(() => {
     if (session) loadMessages()
+    else setMessages([])
   }, [session])
 
   const loadMessages = async () => {
-    const { data, error } = await fetchMessages()
+    setError('')
+    const { data, error: fetchError } = await fetchMessages()
     if (data) setMessages(data)
-    if (error) setError(error.message)
+    if (fetchError) setError(fetchError.message)
   }
 
   const handleLogin = async (e) => {
     e.preventDefault()
     setError('')
     setLoading(true)
-    const { error } = await signInAdmin(email, password)
-    if (error) setError(error.message)
+    const { error: authError } = await signInAdmin(email, password)
+    if (authError) setError(authError.message)
     setLoading(false)
   }
 
   const handleStatusChange = async (id, newStatus) => {
-    await updateMessageStatus(id, newStatus)
-    setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, status: newStatus } : m)))
+    setError('')
+    const prev = messages
+    setUpdatingId(id)
+    setMessages((items) => items.map((m) => (m.id === id ? { ...m, status: newStatus } : m)))
+
+    const { error: updateError } = await updateMessageStatus(id, newStatus)
+    setUpdatingId(null)
+    if (updateError) {
+      setMessages(prev)
+      setError(`Gagal memperbarui status: ${updateError.message}`)
+    }
   }
 
   const formatDate = (iso) => {
@@ -53,17 +84,35 @@ export default function AdminPage() {
     return new Date(iso).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
   }
 
+  const metaTags = (
+    <>
+      <title>Admin — Xora</title>
+      <meta name="robots" content="noindex, nofollow" />
+    </>
+  )
+
   if (!isSupabaseConfigured) {
     return (
       <section className="border-b-2 border-primary/10 bg-cream py-20">
+        {metaTags}
         <div className="mx-auto max-w-2xl px-4 text-center">
           <h1 className="text-3xl font-bold">Halaman Admin</h1>
           <p className="mt-4 text-primary/60">
-            Supabase belum dikonfigurasi. Tambahkan <code className="bg-cream px-1">VITE_SUPABASE_URL</code> dan{' '}
-            <code className="bg-cream px-1">VITE_SUPABASE_ANON_KEY</code> pada file <code className="bg-cream px-1">.env</code>, lalu
-            jalankan migration SQL yang tersedia di <code className="bg-cream px-1">supabase/migrations/</code>.
+            Supabase belum dikonfigurasi. Tambahkan <code className="border border-primary/15 bg-primary/5 px-1.5 py-0.5">VITE_SUPABASE_URL</code> dan{' '}
+            <code className="border border-primary/15 bg-primary/5 px-1.5 py-0.5">VITE_SUPABASE_ANON_KEY</code> pada file{' '}
+            <code className="border border-primary/15 bg-primary/5 px-1.5 py-0.5">.env</code>, lalu jalankan migration SQL di{' '}
+            <code className="border border-primary/15 bg-primary/5 px-1.5 py-0.5">supabase/migrations/001_messages.sql</code>.
           </p>
         </div>
+      </section>
+    )
+  }
+
+  if (checkingAuth) {
+    return (
+      <section className="bg-cream py-24 text-center">
+        {metaTags}
+        <p className="font-pixel text-xl uppercase tracking-widest text-primary/70">Memeriksa sesi...</p>
       </section>
     )
   }
@@ -71,19 +120,21 @@ export default function AdminPage() {
   if (!session) {
     return (
       <section className="bg-cream py-20">
+        {metaTags}
         <div className="mx-auto max-w-md px-4">
           <div className="border-2 border-primary/25 bg-cream p-8 shadow-[4px_4px_0_0_#093FB4]">
-            <p className="font-pixel text-2xl uppercase tracking-widest text-primary">Login Admin</p>
+            <h1 className="font-pixel text-2xl uppercase tracking-widest text-primary">Login Admin</h1>
             <form onSubmit={handleLogin} className="mt-6 space-y-4">
               <div>
                 <label className="mb-1.5 block text-sm font-semibold" htmlFor="email">Email</label>
                 <input
                   id="email"
                   type="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full border-2 border-primary/25 bg-cream px-4 py-3 text-sm outline-none focus:shadow-[2px_2px_0_0_#093FB4]"
+                  className="w-full border-2 border-primary/25 bg-cream px-4 py-3 text-sm outline-none focus:border-primary focus:shadow-[2px_2px_0_0_#093FB4]"
                   placeholder="admin@xora.id"
                 />
               </div>
@@ -92,10 +143,11 @@ export default function AdminPage() {
                 <input
                   id="password"
                   type="password"
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="w-full border-2 border-primary/25 bg-cream px-4 py-3 text-sm outline-none focus:shadow-[2px_2px_0_0_#093FB4]"
+                  className="w-full border-2 border-primary/25 bg-cream px-4 py-3 text-sm outline-none focus:border-primary focus:shadow-[2px_2px_0_0_#093FB4]"
                   placeholder="••••••••"
                 />
               </div>
@@ -109,8 +161,7 @@ export default function AdminPage() {
               </button>
             </form>
             <p className="mt-4 text-xs text-primary/60">
-              Buat pengguna baru di Supabase → Authentication → Add user, lalu beri role lewat SQL
-              (lihat migration).
+              Akses khusus admin yang terdaftar pada tabel <code>public.admin_users</code>.
             </p>
           </div>
         </div>
@@ -122,23 +173,41 @@ export default function AdminPage() {
 
   return (
     <section className="bg-cream py-16">
+      {metaTags}
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="font-pixel text-2xl uppercase tracking-widest text-primary">Dashboard Admin</p>
+            <h1 className="font-pixel text-2xl uppercase tracking-widest text-primary">Dashboard Admin</h1>
             <p className="mt-1 text-sm text-primary/60">Selamat datang, {session.email}</p>
           </div>
-          <button
-            onClick={() => signOutAdmin()}
-            className="border-2 border-primary/25 bg-cream px-5 py-2.5 text-sm font-semibold uppercase tracking-wide transition-colors hover:bg-primary hover:text-cream"
-          >
-            Keluar
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={loadMessages}
+              className="border-2 border-primary/25 bg-cream px-4 py-2.5 text-sm font-semibold uppercase tracking-wide text-primary transition-colors hover:bg-primary/5"
+            >
+              Muat Ulang
+            </button>
+            <button
+              type="button"
+              onClick={() => signOutAdmin()}
+              className="border-2 border-primary/25 bg-cream px-5 py-2.5 text-sm font-semibold uppercase tracking-wide transition-colors hover:bg-primary hover:text-cream"
+            >
+              Keluar
+            </button>
+          </div>
         </div>
+
+        {error && (
+          <div className="mb-6 border-2 border-red-400 bg-red-50 p-4 text-sm text-red-700">
+            {error}
+          </div>
+        )}
 
         <div className="mb-6 flex flex-wrap gap-3">
           {['all', 'new', 'read', 'done'].map((f) => (
             <button
+              type="button"
               key={f}
               onClick={() => setStatusFilter(f)}
               className={`border-2 px-4 py-2 font-pixel text-base uppercase tracking-widest ${
@@ -161,10 +230,10 @@ export default function AdminPage() {
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <h3 className="text-lg font-bold">{m.name}</h3>
+                      <h2 className="text-lg font-bold">{m.name}</h2>
                       <span
                         className={`px-2 py-0.5 font-pixel text-base uppercase tracking-wider ${
-                          m.status === 'new' ? 'bg-cream text-primary' : m.status === 'read' ? 'bg-cream text-primary/60' : 'bg-primary text-cream'
+                          statusBadgeStyles[m.status] || statusBadgeStyles.read
                         }`}
                       >
                         {m.status}
@@ -175,9 +244,11 @@ export default function AdminPage() {
                     </p>
                   </div>
                   <select
+                    aria-label={`Ubah status pesan dari ${m.name}`}
+                    disabled={updatingId === m.id}
                     value={m.status}
                     onChange={(e) => handleStatusChange(m.id, e.target.value)}
-                    className="border-2 border-primary/25 bg-cream px-3 py-2 text-sm"
+                    className="border-2 border-primary/25 bg-cream px-3 py-2 text-sm disabled:opacity-50"
                   >
                     <option value="new">Baru (new)</option>
                     <option value="read">Dibaca (read)</option>

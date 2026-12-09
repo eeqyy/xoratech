@@ -6,7 +6,7 @@
  * TextPressure ported from https://codepen.io/JuanFuentes/full/rgXKGQ
  */
 import { useCallback, useEffect, useId, useMemo, useRef } from 'react'
-import { gsap } from 'gsap'
+import { animate as motionAnimate } from 'framer-motion'
 import '../reactbits/MaskedHeading.css'
 import './MaskedTextPressure.css'
 
@@ -51,10 +51,11 @@ export default function MaskedTextPressure({
   const charRefs = useRef([])
   const baseRefs = useRef([])
   const glyphRefs = useRef([])
-  const tweenRef = useRef(null)
+  const animStopsRef = useRef([])
   const offsetRef = useRef({ x: 0, y: 0, tx: 0, ty: 0 })
   const mouseRef = useRef({ x: 0, y: 0 })
-  const cursorRef = useRef({ x: 0, y: 0 })
+  const cursorRef = useRef({ x: 0, y: 0, active: false })
+  const layoutCacheRef = useRef({ maxDist: 200, centers: [] })
 
   const clipId = `mpt-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   const chars = useMemo(() => String(text).split(''), [text])
@@ -74,6 +75,19 @@ export default function MaskedTextPressure({
     const maxY = Math.max(0, ((s.fillScale - 1) / 2) * H)
     media.style.transform = `translate3d(${clamp(off.x, -maxX, maxX).toFixed(2)}px, ${clamp(off.y, -maxY, maxY).toFixed(2)}px, 0) scale(${s.fillScale})`
     media.style.filter = `brightness(${s.brightness}) saturate(${s.saturation})${s.grayscale ? ' grayscale(1)' : ''}`
+  }, [])
+
+  const cacheCenters = useCallback(() => {
+    const title = rootRef.current
+    if (!title) return
+    const titleRect = title.getBoundingClientRect()
+    const maxDist = Math.max(1, titleRect.width / 2)
+    const centers = charRefs.current.map((span) => {
+      if (!span) return null
+      const r = span.getBoundingClientRect()
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
+    })
+    layoutCacheRef.current = { maxDist, centers }
   }, [])
 
   const sync = useCallback(() => {
@@ -97,8 +111,9 @@ export default function MaskedTextPressure({
       glyph.style.letterSpacing = cs.letterSpacing
       glyph.style.fontVariationSettings = span.style.fontVariationSettings || `'wght' ${weight}, 'wdth' 100`
     }
+    cacheCenters()
     place()
-  }, [place, minFontSize, weight])
+  }, [place, cacheCenters, minFontSize, weight])
 
   useEffect(() => {
     const root = rootRef.current
@@ -110,6 +125,13 @@ export default function MaskedTextPressure({
       ro.observe(root)
     }
     if (document.fonts?.ready) document.fonts.ready.then(sync).catch(() => {})
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) {
+      return () => {
+        if (ro) ro.disconnect()
+      }
+    }
 
     let raf = 0
     let last = performance.now()
@@ -158,7 +180,7 @@ export default function MaskedTextPressure({
       else stop()
     })
     io.observe(root)
-    root.addEventListener('pointermove', onMove)
+    root.addEventListener('pointermove', onMove, { passive: true })
     root.addEventListener('pointerleave', onLeave)
     start()
     return () => {
@@ -175,70 +197,98 @@ export default function MaskedTextPressure({
     for (const el of charRefs.current) if (el) el.style.fontVariationSettings = base
     for (const el of glyphRefs.current) if (el) el.style.fontVariationSettings = base
 
-    const onMouseMove = (e) => {
-      cursorRef.current.x = e.clientX
-      cursorRef.current.y = e.clientY
-    }
-    const onTouchMove = (e) => {
-      const t = e.touches[0]
-      if (t) {
-        cursorRef.current.x = t.clientX
-        cursorRef.current.y = t.clientY
-      }
-    }
-    window.addEventListener('mousemove', onMouseMove)
-    window.addEventListener('touchmove', onTouchMove, { passive: true })
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    if (reduce || !fine) return
 
     let rafId = 0
     let visibleW = true
-    const animate = () => {
-      if (!visibleW) return
-      mouseRef.current.x += (cursorRef.current.x - mouseRef.current.x) / 15
-      mouseRef.current.y += (cursorRef.current.y - mouseRef.current.y) / 15
-      const title = rootRef.current
-      if (title) {
-        const titleRect = title.getBoundingClientRect()
-        const maxDist = titleRect.width / 2
-        charRefs.current.forEach((span, i) => {
-          if (!span) return
-          const rect = span.getBoundingClientRect()
-          const cc = { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 }
-          const d = Math.hypot(mouseRef.current.x - cc.x, mouseRef.current.y - cc.y)
-          const wdth = Math.floor(getAttr(d, maxDist, 78, 112.5))
-          const wght = Math.floor(getAttr(d, maxDist, 450, 800))
-          const fvs = `'wght' ${wght}, 'wdth' ${wdth}`
-          if (span.style.fontVariationSettings !== fvs) span.style.fontVariationSettings = fvs
+
+    const animatePressure = () => {
+      if (!visibleW || !cursorRef.current.active) {
+        rafId = 0
+        return
+      }
+      const dx = cursorRef.current.x - mouseRef.current.x
+      const dy = cursorRef.current.y - mouseRef.current.y
+      mouseRef.current.x += dx / 15
+      mouseRef.current.y += dy / 15
+
+      const { maxDist, centers } = layoutCacheRef.current
+      let anyChanged = false
+      for (let i = 0; i < charRefs.current.length; i += 1) {
+        const span = charRefs.current[i]
+        const cc = centers[i]
+        if (!span || !cc) continue
+        const d = Math.hypot(mouseRef.current.x - cc.x, mouseRef.current.y - cc.y)
+        const wdth = Math.floor(getAttr(d, maxDist, 78, 112.5))
+        const wght = Math.floor(getAttr(d, maxDist, 450, 800))
+        const fvs = `'wght' ${wght}, 'wdth' ${wdth}`
+        if (span.style.fontVariationSettings !== fvs) {
+          span.style.fontVariationSettings = fvs
           const glyph = glyphRefs.current[i]
-          if (glyph) {
-            if (glyph.style.fontVariationSettings !== fvs) glyph.style.fontVariationSettings = fvs
-            glyph.setAttribute('x', span.offsetLeft)
+          if (glyph) glyph.style.fontVariationSettings = fvs
+          anyChanged = true
+        }
+      }
+      if (anyChanged) {
+        for (let i = 0; i < charRefs.current.length; i += 1) {
+          const span = charRefs.current[i]
+          const glyph = glyphRefs.current[i]
+          if (span && glyph) glyph.setAttribute('x', span.offsetLeft)
+        }
+      }
+
+      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+        rafId = requestAnimationFrame(animatePressure)
+      } else {
+        rafId = 0
+      }
+    }
+
+    const wake = () => {
+      if (!rafId && visibleW) rafId = requestAnimationFrame(animatePressure)
+    }
+
+    const onMouseMove = (e) => {
+      cursorRef.current.x = e.clientX
+      cursorRef.current.y = e.clientY
+      if (!cursorRef.current.active) {
+        cursorRef.current.active = true
+        mouseRef.current.x = e.clientX
+        mouseRef.current.y = e.clientY
+        cacheCenters()
+      }
+      wake()
+    }
+
+    const onScrollOrResize = () => {
+      if (visibleW) cacheCenters()
+    }
+
+    const ioW = rootRef.current
+      ? new IntersectionObserver(([entry]) => {
+          visibleW = entry.isIntersecting
+          if (visibleW) {
+            cacheCenters()
+            if (cursorRef.current.active) wake()
+          } else if (rafId) {
+            cancelAnimationFrame(rafId)
+            rafId = 0
           }
         })
-      }
-      rafId = requestAnimationFrame(animate)
-    }
-    const startW = () => {
-      if (rafId) return
-      rafId = requestAnimationFrame(animate)
-    }
-    const stopW = () => {
-      cancelAnimationFrame(rafId)
-      rafId = 0
-    }
-    const ioW = rootRef.current ? new IntersectionObserver(([entry]) => {
-      visibleW = entry.isIntersecting
-      if (visibleW) startW()
-      else stopW()
-    }) : null
+      : null
     if (ioW && rootRef.current) ioW.observe(rootRef.current)
-    startW()
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true })
+    window.addEventListener('scroll', onScrollOrResize, { passive: true })
     return () => {
-      stopW()
+      cancelAnimationFrame(rafId)
       ioW?.disconnect()
       window.removeEventListener('mousemove', onMouseMove)
-      window.removeEventListener('touchmove', onTouchMove)
+      window.removeEventListener('scroll', onScrollOrResize)
     }
-  }, [weight])
+  }, [weight, cacheCenters])
 
   useEffect(() => {
     const root = rootRef.current
@@ -246,61 +296,88 @@ export default function MaskedTextPressure({
     if (!root || !layer) return
     const glyphs = glyphRefs.current.filter(Boolean)
     if (!glyphs.length) return
-    const riseDistance = () => (parseFloat(window.getComputedStyle(root).fontSize) || 48) * 1.15
-    const settle = () => {
-      gsap.set(glyphs, { y: 0 })
-      gsap.set(layer, { opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0%)' })
+
+    const stopAll = () => {
+      for (const stop of animStopsRef.current) stop?.()
+      animStopsRef.current = []
     }
+
+    const riseDistance = () => (parseFloat(window.getComputedStyle(root).fontSize) || 48) * 1.15
+
+    const settle = () => {
+      stopAll()
+      for (const g of glyphs) g.style.transform = 'translateY(0px)'
+      layer.style.opacity = '1'
+      layer.style.transform = 'scale(1)'
+      layer.style.clipPath = 'inset(0% 0% 0% 0%)'
+    }
+
     const rest = () => {
       if (reveal === 'rise') {
-        gsap.set(glyphs, { y: riseDistance() })
+        const dist = riseDistance()
+        for (const g of glyphs) g.style.transform = `translateY(${dist}px)`
       } else if (reveal === 'wipe') {
-        gsap.set(layer, { clipPath: 'inset(0% 100% 0% 0%)' })
+        layer.style.clipPath = 'inset(0% 100% 0% 0%)'
       } else if (reveal === 'fade') {
-        gsap.set(layer, { opacity: 0, scale: 1.08 })
+        layer.style.opacity = '0'
+        layer.style.transform = 'scale(1.08)'
       }
     }
+
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reveal === 'none' || reduce) {
       settle()
       return
     }
+
     const play = () => {
-      tweenRef.current?.kill()
+      stopAll()
       if (reveal === 'rise') {
-        gsap.set(layer, { opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0%)' })
-        tweenRef.current = gsap.fromTo(
-          glyphs,
-          { y: riseDistance() },
-          { y: 0, duration, stagger, ease: 'power4.out', overwrite: 'auto' }
-        )
+        layer.style.opacity = '1'
+        layer.style.transform = 'scale(1)'
+        layer.style.clipPath = 'inset(0% 0% 0% 0%)'
+        const dist = riseDistance()
+        animStopsRef.current = glyphs.map((g, idx) => {
+          const ctrl = motionAnimate(dist, 0, {
+            duration,
+            delay: idx * stagger,
+            ease: [0.16, 1, 0.3, 1],
+            onUpdate: (v) => {
+              g.style.transform = `translateY(${v.toFixed(2)}px)`
+            },
+          })
+          return () => ctrl.stop()
+        })
       } else if (reveal === 'wipe') {
-        gsap.set(glyphs, { y: 0 })
-        const state = { p: 100 }
-        tweenRef.current = gsap.to(state, {
-          p: 0,
+        for (const g of glyphs) g.style.transform = 'translateY(0px)'
+        const ctrl = motionAnimate(100, 0, {
           duration,
-          ease: 'power3.inOut',
-          overwrite: 'auto',
-          onUpdate: () => {
-            layer.style.clipPath = `inset(0% ${state.p}% 0% 0%)`
+          ease: [0.65, 0, 0.35, 1],
+          onUpdate: (p) => {
+            layer.style.clipPath = `inset(0% ${p.toFixed(2)}% 0% 0%)`
           },
         })
+        animStopsRef.current = [() => ctrl.stop()]
       } else {
-        gsap.set(glyphs, { y: 0 })
-        tweenRef.current = gsap.fromTo(
-          layer,
-          { opacity: 0, scale: 1.08 },
-          { opacity: 1, scale: 1, duration, ease: 'power3.out', overwrite: 'auto' }
-        )
+        for (const g of glyphs) g.style.transform = 'translateY(0px)'
+        const ctrl = motionAnimate(0, 1, {
+          duration,
+          ease: [0.22, 1, 0.36, 1],
+          onUpdate: (t) => {
+            layer.style.opacity = t.toFixed(3)
+            layer.style.transform = `scale(${(1.08 - 0.08 * t).toFixed(4)})`
+          },
+        })
+        animStopsRef.current = [() => ctrl.stop()]
       }
     }
+
     if (trigger === 'hover') {
       settle()
       root.addEventListener('pointerenter', play)
       return () => {
         root.removeEventListener('pointerenter', play)
-        tweenRef.current?.kill()
+        stopAll()
       }
     }
     if (trigger === 'view') {
@@ -318,11 +395,11 @@ export default function MaskedTextPressure({
       io.observe(root)
       return () => {
         io.disconnect()
-        tweenRef.current?.kill()
+        stopAll()
       }
     }
     play()
-    return () => tweenRef.current?.kill()
+    return () => stopAll()
   }, [reveal, trigger, duration, stagger, chars])
 
   useEffect(() => {
@@ -330,6 +407,8 @@ export default function MaskedTextPressure({
   }, [sync, chars, tag, align, weight, tracking, lineHeight, textScale])
 
   const Tag = tag
+  const imageSrc = mediaType === 'image' ? (poster || src) : src
+
   return (
     <Tag
       ref={rootRef}
@@ -395,7 +474,7 @@ export default function MaskedTextPressure({
                 playsInline
               />
             ) : (
-              <img className="masked-heading__source" src={src} alt="" draggable={false} />
+              <img className="masked-heading__source" src={imageSrc} alt="" draggable={false} />
             )}
           </span>
         </span>

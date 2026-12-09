@@ -1,6 +1,15 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { EASE } from './Reveal'
 
+const MOTION_TAGS = {
+  h1: motion.h1,
+  h2: motion.h2,
+  h3: motion.h3,
+  h4: motion.h4,
+  p: motion.p,
+  div: motion.div,
+}
+
 export default function RevealHeading({
   lines = [],
   as: Tag = 'h2',
@@ -11,7 +20,7 @@ export default function RevealHeading({
   once = true,
 }) {
   const reduce = useReducedMotion()
-  const MotionTag = motion(Tag)
+  const MotionTag = MOTION_TAGS[Tag] || motion.h2
 
   const container = {
     hidden: {},
@@ -29,24 +38,26 @@ export default function RevealHeading({
       whileInView="visible"
       viewport={{ once, margin: '-60px' }}
     >
-      {lines.map((line, li) => (
-        <span key={li} className="block">
-          <motion.span className="inline-block" variants={container}>
-            {line.split(' ').map((w, wi) => (
-              <span
-                key={wi}
-                className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]"
-              >
-                <motion.span className={`inline-block will-change-transform ${wordClassName}`} variants={word}>
-                  {w}
-                  {wi < line.split(' ').length - 1 ? '\u00A0' : ''}
-                </motion.span>
-              </span>
-            ))}
-          </motion.span>
-          {li < lines.length - 1 && <br />}
-        </span>
-      ))}
+      {lines.map((line, li) => {
+        const words = line.split(' ')
+        return (
+          <span key={li} className="block">
+            <motion.span className="inline-block" variants={container}>
+              {words.map((w, wi) => (
+                <span
+                  key={wi}
+                  className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]"
+                >
+                  <motion.span className={`inline-block will-change-transform ${wordClassName}`} variants={word}>
+                    {w}
+                    {wi < words.length - 1 ? '\u00A0' : ''}
+                  </motion.span>
+                </span>
+              ))}
+            </motion.span>
+          </span>
+        )
+      })}
     </MotionTag>
   )
 }

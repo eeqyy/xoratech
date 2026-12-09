@@ -10,21 +10,23 @@ export const supabase =
 
 export const isSupabaseConfigured = Boolean(supabase)
 
+const notConfiguredError = {
+  message:
+    'Supabase belum dikonfigurasi. Tambahkan VITE_SUPABASE_URL & VITE_SUPABASE_ANON_KEY di file .env',
+}
+
 export async function submitMessage(payload) {
   if (!supabase) {
-    return { error: "Supabase belum dikonfigurasi. Tambahkan VITE_SUPABASE_URL & VITE_SUPABASE_ANON_KEY di file .env" }
+    return { data: null, error: notConfiguredError }
   }
-  const { data, error } = await supabase
-    .from('messages')
-    .insert([payload])
-    .select()
-    .single()
-  return { data, error }
+  // Jangan panggil .select() setelah .insert() karena role `anon` hanya punya izin INSERT (bukan SELECT)
+  const { error } = await supabase.from('messages').insert([payload])
+  return { data: error ? null : true, error }
 }
 
 export async function fetchMessages() {
   if (!supabase) {
-    return { data: null, error: { message: 'Supabase belum dikonfigurasi' } }
+    return { data: null, error: notConfiguredError }
   }
   const { data, error } = await supabase
     .from('messages')
@@ -34,16 +36,24 @@ export async function fetchMessages() {
 }
 
 export async function updateMessageStatus(id, status) {
-  if (!supabase) return { error: { message: 'Supabase belum dikonfigurasi' } }
+  if (!supabase) return { data: null, error: notConfiguredError }
   const { data, error } = await supabase
     .from('messages')
     .update({ status })
     .eq('id', id)
+    .select('id, status')
+    .single()
   return { data, error }
 }
 
+export async function getAdminSession() {
+  if (!supabase) return { session: null, error: null }
+  const { data, error } = await supabase.auth.getSession()
+  return { session: data?.session ?? null, error }
+}
+
 export async function signInAdmin(email, password) {
-  if (!supabase) return { error: { message: 'Supabase belum dikonfigurasi' } }
+  if (!supabase) return { data: null, error: notConfiguredError }
   const { data, error } = await supabase.auth.signInWithPassword({ email, password })
   return { data, error }
 }
@@ -55,7 +65,7 @@ export async function signOutAdmin() {
 
 export function onAuthStateChange(callback) {
   if (!supabase) return () => {}
-  const { data } = supabase.auth.onAuthStateChange((event, session) => {
+  const { data } = supabase.auth.onAuthStateChange((_event, session) => {
     callback(session)
   })
   return () => data.subscription.unsubscribe()
