@@ -97,6 +97,7 @@ function OriginChapter() {
           <div className="lg:col-span-6">
             <EditorialPhoto
               src={origin.photo.image}
+              alt={origin.photo.alt}
               figure={origin.photo.figure}
               aspect={origin.photo.aspect}
               tone={origin.photo.tone}
@@ -122,6 +123,7 @@ function PhilosophyChapter() {
           <div className="order-2 lg:order-1 lg:col-span-5">
             <EditorialPhoto
               src={philosophy.photo.image}
+              alt={philosophy.photo.alt}
               figure={philosophy.photo.figure}
               aspect={philosophy.photo.aspect}
               tone={philosophy.photo.tone}
@@ -200,6 +202,7 @@ function ManifestoInterlude() {
         <div className="mt-12 sm:mt-14">
           <EditorialPhoto
             src={interlude.image}
+            alt={interlude.alt}
             figure={interlude.figure}
             aspect={interlude.aspect}
             tone={interlude.tone}
@@ -241,6 +244,7 @@ function ServicesChapter() {
             <div className="mt-10">
               <EditorialPhoto
                 src={servicesStory.photo.image}
+                alt={servicesStory.photo.alt}
                 figure={servicesStory.photo.figure}
                 aspect={servicesStory.photo.aspect}
                 tone={servicesStory.photo.tone}
@@ -359,6 +363,7 @@ function ProcessChapter() {
           <div className="lg:sticky lg:top-28 lg:col-span-5">
             <EditorialPhoto
               src={processStory.photo.image}
+              alt={processStory.photo.alt}
               figure={processStory.photo.figure}
               aspect={processStory.photo.aspect}
               tone={processStory.photo.tone}
@@ -446,10 +451,20 @@ function PortfolioChapter() {
                       <PixelTag key={tag}>{tag}</PixelTag>
                     ))}
                   </div>
-                  <div className="mt-7">
+                  <div className="mt-7 flex flex-wrap items-center gap-6">
                     <ArrowLink to={`/portofolio?project=${item.id}`}>
                       Buka studi kasus
                     </ArrowLink>
+                    {item.liveUrl && (
+                      <a
+                        href={item.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="suki-link pb-1 font-mono text-xs uppercase tracking-[0.14em] text-primary/70 hover:text-primary"
+                      >
+                        Kunjungi Live ↗
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>
@@ -514,8 +529,9 @@ function TestimonialsChapter() {
           <div className="lg:col-span-5">
             <EditorialPhoto
               src={culturePhoto.image}
+              alt={culturePhoto.alt}
               figure={culturePhoto.figure}
-              aspect="portrait"
+              aspect={culturePhoto.aspect}
               tone={culturePhoto.tone}
               photoHint={culturePhoto.photoHint}
               caption={culturePhoto.caption}

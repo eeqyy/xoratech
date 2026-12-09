@@ -3,6 +3,7 @@ export default function PortfolioVisual({ item }) {
   const accent = item.accent || '#3DF0C4'
   const motif = item.motif || 'browser'
   const slug = item.title.toLowerCase().replace(/[^a-z0-9]+/g, '')
+  const host = item.liveUrl ? item.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '') : `${slug}.id`
 
   return (
     <div
@@ -89,8 +90,8 @@ export default function PortfolioVisual({ item }) {
             <div className="mb-3 flex items-center justify-between border-b border-cream/15 pb-2">
               <div className="flex items-center gap-1.5">
                 <span className="h-2 w-2" style={{ backgroundColor: accent }} />
-                <span className="font-mono text-[9px] uppercase tracking-wider text-cream/75">
-                  app.{slug}.id
+                <span className="font-mono text-[9px] tracking-wider text-cream/75">
+                  {host}
                 </span>
               </div>
               <span className="border border-cream/20 px-1.5 py-0.5 font-mono text-[8px] text-cream/70">
@@ -139,8 +140,8 @@ export default function PortfolioVisual({ item }) {
         ) : motif === 'store' ? (
           <div className="flex h-full w-full flex-col border-x border-t border-cream/30 bg-primary-deep/90 p-3.5 transition-transform duration-500 group-hover:-translate-y-1">
             <div className="mb-3 flex items-center justify-between border-b border-cream/15 pb-2">
-              <span className="font-mono text-[9px] uppercase tracking-wider text-cream/80">
-                {slug}.id / store
+              <span className="font-mono text-[9px] tracking-wider text-cream/80">
+                {host}
               </span>
               <div className="flex items-center gap-2">
                 <span className="h-1.5 w-8 bg-cream/30" />
@@ -179,7 +180,7 @@ export default function PortfolioVisual({ item }) {
                 <span className="h-1.5 w-1.5 bg-cream/20" />
               </div>
               <span className="font-mono text-[9px] tracking-wider text-cream/65">
-                https://{slug}.id
+                {host}
               </span>
               <span className="h-1.5 w-8 bg-cream/25" />
             </div>

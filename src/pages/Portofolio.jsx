@@ -133,10 +133,18 @@ export default function PortofolioPage() {
                     <p className="mt-1 font-mono text-[11px] text-primary/60">{item.impact}</p>
                     <p className="mt-3 text-sm leading-relaxed text-primary/65">{item.description}</p>
 
-                    <div className="mt-auto flex flex-wrap gap-2 pt-5">
-                      {item.tags.map((tag) => (
-                        <PixelTag key={tag}>{tag}</PixelTag>
-                      ))}
+                    <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                      <div className="flex flex-wrap gap-1.5">
+                        {item.tags.slice(0, 3).map((tag) => (
+                          <PixelTag key={tag}>{tag}</PixelTag>
+                        ))}
+                      </div>
+                      {item.liveUrl && (
+                        <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-primary/65">
+                          <span className="h-1.5 w-1.5 bg-pixel" />
+                          Live
+                        </span>
+                      )}
                     </div>
                   </button>
                 </motion.article>
@@ -225,14 +233,26 @@ export default function PortofolioPage() {
                       <PixelTag key={tag}>{tag}</PixelTag>
                     ))}
                   </div>
-                  <Link
-                    to={`/kontak?layanan=${encodeURIComponent(selected.serviceTarget || selected.categoryLabel)}`}
-                    onClick={closeProject}
-                    className="group inline-flex items-center gap-2.5 border border-primary bg-primary px-6 py-3 text-sm font-medium text-cream transition-colors duration-300 hover:bg-primary-deep hover:border-primary-deep"
-                  >
-                    <span>Bangun Proyek Serupa</span>
-                    <PixelArrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {selected.liveUrl && (
+                      <a
+                        href={selected.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 border border-primary/25 px-5 py-3 text-sm font-medium text-primary transition-colors duration-300 hover:border-primary hover:bg-primary hover:text-cream"
+                      >
+                        <span>Kunjungi Live ↗</span>
+                      </a>
+                    )}
+                    <Link
+                      to={`/kontak?layanan=${encodeURIComponent(selected.serviceTarget || selected.categoryLabel)}`}
+                      onClick={closeProject}
+                      className="group inline-flex items-center gap-2.5 border border-primary bg-primary px-6 py-3 text-sm font-medium text-cream transition-colors duration-300 hover:bg-primary-deep hover:border-primary-deep"
+                    >
+                      <span>Bangun Proyek Serupa</span>
+                      <PixelArrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </motion.div>

@@ -1,6 +1,4 @@
-// Narasi & slot foto editorial Xora.
-// Untuk mengganti placeholder dengan foto asli, letakkan gambar di `public/images/...`
-// lalu isi properti `image: '/images/nama-foto.jpg'`.
+// Narasi & foto editorial Xora (aset tersimpan lokal di public/images/).
 
 export const storyChapters = {
   origin: {
@@ -19,11 +17,12 @@ export const storyChapters = {
       { label: 'Fokus Utama', value: 'Web, App & IT' },
     ],
     photo: {
-      image: null,
+      image: '/images/story-01.jpg',
+      alt: 'Tim berdiskusi di depan laptop saat merancang arsitektur proyek digital',
       figure: 'FIG. 01',
-      aspect: 'portrait',
+      aspect: 'landscape',
       tone: 'cobalt',
-      photoHint: 'Foto suasana studio kerja tim Xora saat berdiskusi di depan layar / papan sketsa',
+      photoHint: 'Foto suasana studio kerja tim Xora saat berdiskusi di depan layar',
       caption: 'Ruang kerja dan sesi perancangan arsitektur proyek — Jakarta.',
     },
   },
@@ -55,12 +54,13 @@ export const storyChapters = {
       },
     ],
     photo: {
-      image: null,
+      image: '/images/story-04.jpg',
+      alt: 'Meja kerja minimalis dengan laptop dan pencahayaan alami yang tenang',
       figure: 'FIG. 02',
-      aspect: 'tall',
+      aspect: 'portrait',
       tone: 'deep',
-      photoHint: 'Foto close-up proses desain UI, tipografi, atau sesi code review pada laptop',
-      caption: 'Ketelitian detail antarmuka dan performa sebelum tahap peluncuran.',
+      photoHint: 'Foto ruang kerja minimalis dengan ketelitian desain',
+      caption: 'Ketelitian detail antarmuka dan ruang kerja yang tenang sebelum peluncuran.',
     },
   },
 
@@ -68,11 +68,12 @@ export const storyChapters = {
     figure: 'FIG. 03',
     aspect: 'cinema',
     tone: 'cobalt',
-    image: null,
+    image: '/images/story-03.jpg',
+    alt: 'Tim kreatif dan engineer berkolaborasi di meja kerja dengan laptop',
     quote:
       '“Kami percaya produk digital terbaik lahir saat rekayasa teknis yang presisi bertemu empati terhadap penggunanya.”',
     meta: 'XORA STUDIO · PRINSIP REKAYASA',
-    photoHint: 'Foto widescreen tim Xora berkolaborasi bersama klien atau suasana kantor secara luas',
+    photoHint: 'Foto widescreen tim Xora berkolaborasi bersama klien',
     caption: 'Kolaborasi langsung antara tim desain, engineer, dan pemilik proyek.',
   },
 
@@ -83,11 +84,12 @@ export const storyChapters = {
     description:
       'Daripada memecah vendor untuk desain, aplikasi, dan server, Xora menyatukan semuanya dalam satu tim yang saling berbicara sejak hari pertama.',
     photo: {
-      image: null,
+      image: '/images/story-02.jpg',
+      alt: 'Pengembangan aplikasi dan website di atas meja kerja developer',
       figure: 'FIG. 04',
       aspect: 'landscape',
       tone: 'soft',
-      photoHint: 'Foto perangkat laptop & ponsel menampilkan hasil website dan aplikasi buatan Xora',
+      photoHint: 'Foto pengembangan aplikasi dan website pada perangkat kerja',
       caption: 'Ekosistem lintas perangkat: website, aplikasi mobile, dan infrastruktur server.',
     },
   },
@@ -99,21 +101,23 @@ export const storyChapters = {
     description:
       'Setiap proyek berjalan dalam tahapan yang tenang dan jelas — Anda melihat bentuk nyatanya sejak minggu pertama, bukan baru di hari terakhir.',
     photo: {
-      image: null,
+      image: '/images/story-05.jpg',
+      alt: 'Desainer UX membuat sketsa wireframe dan alur produk bersama laptop',
       figure: 'FIG. 05',
-      aspect: 'portrait',
+      aspect: 'landscape',
       tone: 'deep',
-      photoHint: 'Foto sesi presentasi wireframe / demo aplikasi bersama klien di meja kerja',
-      caption: 'Review bersama di setiap milestone untuk memastikan arah tetap tepat.',
+      photoHint: 'Foto sesi sketsa wireframe dan perencanaan produk bersama klien',
+      caption: 'Perancangan wireframe dan review bersama di setiap milestone.',
     },
   },
 
   culturePhoto: {
-    image: null,
+    image: '/images/story-06.jpg',
+    alt: 'Studio kerja modern dengan monitor dan laptop yang tersusun rapi',
     figure: 'FIG. 06',
-    aspect: 'wide',
+    aspect: 'landscape',
     tone: 'soft',
-    photoHint: 'Foto candid tim Xora — dokumentasi budaya kerja, diskusi santai, atau serah terima proyek',
+    photoHint: 'Foto studio kerja modern tim Xora',
     caption: 'Tim kecil yang solid dengan perhatian penuh pada setiap klien.',
   },
 }

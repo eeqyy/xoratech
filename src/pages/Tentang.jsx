@@ -71,6 +71,7 @@ export default function TentangPage() {
             <div className="lg:col-span-6">
               <EditorialPhoto
                 src={origin.photo.image}
+                alt={origin.photo.alt}
                 figure={origin.photo.figure}
                 aspect="landscape"
                 tone="cobalt"
@@ -89,6 +90,7 @@ export default function TentangPage() {
             <div className="order-2 lg:order-1 lg:col-span-5">
               <EditorialPhoto
                 src={philosophy.photo.image}
+                alt={philosophy.photo.alt}
                 figure={philosophy.photo.figure}
                 aspect="portrait"
                 tone="deep"
@@ -148,6 +150,7 @@ export default function TentangPage() {
         <div className="editorial-wrap">
           <EditorialPhoto
             src={culturePhoto.image}
+            alt={culturePhoto.alt}
             figure={culturePhoto.figure}
             aspect="cinema"
             tone="soft"

@@ -88,12 +88,20 @@ export default function EditorialPhoto({
           className="absolute inset-x-0 -top-[12%] h-[124%] w-full will-change-transform"
         >
           {src ? (
-            <img
-              src={src}
-              alt={alt || caption || photoHint}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-            />
+            <>
+              <img
+                src={src}
+                alt={alt || caption || photoHint}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+              {/* Sentuhan veil biru sangat halus agar seluruh foto menyatu harmonis dengan palet Xora */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-primary/[0.08] mix-blend-multiply transition-opacity duration-500 group-hover:opacity-0"
+              />
+            </>
           ) : (
             <div className={`relative flex h-full w-full flex-col justify-between p-6 sm:p-8 ${s.bg} ${s.text}`}>
               {/* Subtle atmospheric lighting */}
