@@ -3,23 +3,24 @@ import PixelArrow from '../components/ui/PixelArrow'
 
 export default function NotFoundPage() {
   return (
-    <section className="flex min-h-[60vh] items-center justify-center overflow-hidden bg-primary px-4 py-24 text-cream">
-      <div className="text-center">
-        <div className="relative mx-auto inline-block select-none">
-          <p className="font-pixel text-8xl tracking-widest text-cream">404</p>
-          <p aria-hidden="true" className="pointer-events-none absolute inset-0 font-pixel text-8xl tracking-widest text-[#ff3b30] opacity-70 mix-blend-screen" style={{ transform: 'translate(1px, 0)', clipPath: 'inset(0 0 52% 0)' }}>404</p>
-          <p aria-hidden="true" className="pointer-events-none absolute inset-0 font-pixel text-8xl tracking-widest text-[#00d8ff] opacity-60 mix-blend-screen" style={{ transform: 'translate(-1px, 0)', clipPath: 'inset(58% 0 0 0)' }}>404</p>
-        </div>
-        <h1 className="mt-4 text-3xl font-bold">Halaman tidak ditemukan</h1>
-        <p className="mx-auto mt-3 max-w-md text-cream">
-          Sepertinya Anda tersesat. Mari kembali ke beranda dan temukan solusi yang Anda butuhkan.
+    <section data-nav-theme="dark" className="flex min-h-[70vh] items-center justify-center bg-primary px-6 py-28 text-cream">
+      <title>404 — Halaman Tidak Ditemukan · Xora</title>
+      <meta name="robots" content="noindex" />
+
+      <div className="max-w-md text-center">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-pixel">Error 404</p>
+        <h1 className="mt-4 text-4xl font-medium tracking-[-0.03em] sm:text-5xl">
+          Halaman tidak ditemukan
+        </h1>
+        <p className="mt-4 text-sm leading-relaxed text-cream/75 sm:text-base">
+          Tautan yang Anda tuju tidak tersedia atau sudah dipindahkan. Mari kembali ke beranda.
         </p>
         <Link
           to="/"
-          className="mt-8 inline-flex items-center gap-2 border-2 border-cream bg-cream px-8 py-4 text-sm font-bold uppercase tracking-wide text-primary shadow-[2px_2px_0_0_#fffcfb] transition-colors hover:bg-primary hover:text-cream"
+          className="group mt-9 inline-flex items-center gap-3 border border-cream bg-cream px-7 py-3.5 text-sm font-medium text-primary transition-colors duration-300 hover:bg-cream/90"
         >
-          Kembali ke Beranda
-          <PixelArrow className="h-4 w-4 text-current" />
+          <span>Kembali ke Beranda</span>
+          <PixelArrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
       </div>
     </section>

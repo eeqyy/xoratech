@@ -1,105 +1,180 @@
 import { Link } from 'react-router-dom'
-import ScrollHeading from '../components/motion/ScrollHeading'
+import RevealHeading from '../components/motion/RevealHeading'
 import CountUp from '../components/motion/CountUp'
 import { SectionKicker, PixelTag } from '../components/ui/Button.jsx'
-import Spotlight from '../components/ui/Spotlight'
-import Icon from '../components/ui/Icon'
+import EditorialPhoto from '../components/ui/EditorialPhoto'
+import PixelArrow from '../components/ui/PixelArrow'
 import { stats } from '../data/content'
+import { storyChapters } from '../data/story'
 
 export default function TentangPage() {
+  const { origin, philosophy, culturePhoto } = storyChapters
+
+  const missions = [
+    'Memberikan solusi digital yang efektif, cepat, dan terukur sesuai kebutuhan nyata.',
+    'Membangun aplikasi dan website yang kokoh, rapi, dan mudah dikelola tim internal.',
+    'Mendukung pertumbuhan UMKM, lembaga pendidikan, dan layanan publik lewat teknologi.',
+    'Menjaga komunikasi transparan serta kepercayaan di setiap proyek.',
+  ]
+
   return (
     <div>
-      <section data-nav-theme="dark" className="relative isolate overflow-hidden bg-primary py-24 sm:py-28 text-cream">
-        <Spotlight>
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionKicker dark>Tentang Kami</SectionKicker>
-            <ScrollHeading
-              lines={['Xora — partner digital', 'yang bisa dipercaya']}
-              className="max-w-4xl text-4xl font-bold tracking-tight sm:text-6xl"
-            />
+      <title>Tentang Kami — Xora</title>
+      <meta
+        name="description"
+        content="Kenali Xora — partner pengembangan website, aplikasi, dan infrastruktur IT tepercaya untuk bisnis, UMKM, sekolah, desa, dan instansi pemerintah."
+      />
+
+      {/* Opening Dark Header */}
+      <section data-nav-theme="dark" className="bg-primary py-16 text-cream sm:py-24">
+        <div className="editorial-wrap">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <SectionKicker index="TENTANG" dark>Kisah Xora</SectionKicker>
+              <RevealHeading
+                as="h1"
+                lines={['Partner digital yang', 'tumbuh bersama klien']}
+                className="text-4xl font-medium leading-[1.04] tracking-[-0.035em] text-cream sm:text-5xl lg:text-[4rem]"
+              />
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-base leading-relaxed text-cream/80 lg:ml-auto lg:max-w-md">
+                {origin.lead}
+              </p>
+            </div>
           </div>
-        </Spotlight>
+        </div>
       </section>
 
-      <section data-nav-theme="light" className="border-t border-primary/10 bg-cream py-24 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-16 lg:grid-cols-2">
-            <div className="relative border-2 border-primary/25 bg-cream p-8 shadow-[4px_4px_0_0_#093FB4]">
-              <span className="absolute -top-3 left-6 h-3 w-3 bg-cream" />
-              <span className="absolute -top-3 left-14 h-3 w-3 bg-cream/60" />
-              <span className="absolute -top-3 left-[5.5rem] h-3 w-3 bg-cream/30" />
-              <p className="text-lg font-light leading-relaxed">
-                Berawal dari tim kecil yang kerap mengerjakan proyek digital untuk UMKM dan
-                pengusaha lokal, Xora kini tumbuh menjadi partner pengembangan digital untuk
-                bisnis, sekolah, desa, hingga instansi pemerintah.
-              </p>
-              <p className="mt-4 text-lg font-light leading-relaxed">
-                Kami percaya bahwa teknologi yang baik adalah teknologi yang mudah digunakan,
-                dapat dipercaya, dan bertahan lama. Karena itu, selain membangun, kami juga
-                merawat — maintenance, support, dan peningkatan berkelanjutan.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+      {/* Bab 01: Teks Kiri — Foto Studio Kanan */}
+      <section data-nav-theme="light" className="bg-cream py-20 sm:py-28">
+        <div className="editorial-wrap">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="lg:col-span-6">
+              <SectionKicker index="BAB 01">Latar Belakang</SectionKicker>
+              <RevealHeading
+                lines={origin.titleLines}
+                className="text-3xl font-medium leading-[1.05] tracking-[-0.03em] text-primary sm:text-4xl"
+              />
+              <div className="mt-6 space-y-4 text-sm leading-relaxed text-primary/75 sm:text-base">
+                {origin.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+              <div className="mt-8 flex flex-wrap gap-2">
                 <PixelTag>Website</PixelTag>
                 <PixelTag>Aplikasi</PixelTag>
                 <PixelTag>IT Support</PixelTag>
               </div>
             </div>
 
-            <div className="space-y-6">
-              <h2 className="text-2xl font-bold">Visi</h2>
-              <p className="text-lg font-light leading-relaxed text-primary/60">
-                Menjadi partner digital paling tepercaya untuk bertumbuhnya bisnis dan
-                institusi di Indonesia melalui teknologi yang relevan.
-              </p>
-              <h2 className="pt-4 text-2xl font-bold">Misi</h2>
-              <div className="space-y-3">
-                {[
-                  'Memberikan solusi digital yang efektif, cepat, dan terjangkau.',
-                  'Membangun aplikasi dan website yang kokoh dan mudah dikelola.',
-                  'Mendukung pertumbuhan UMKM dan layanan publik lewat teknologi.',
-                  'Menjaga komunikasi serta kepercayaan di setiap penjualan.',
-                ].map((m) => (
-                  <div key={m} className="flex items-start gap-3">
-                    <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center bg-primary text-cream"><Icon name="check" className="h-4 w-4" /></span>
-                    <span className="font-light leading-relaxed text-primary/60">{m}</span>
-                  </div>
-                ))}
+            <div className="lg:col-span-6">
+              <EditorialPhoto
+                src={origin.photo.image}
+                figure={origin.photo.figure}
+                aspect="landscape"
+                tone="cobalt"
+                photoHint={origin.photo.photoHint}
+                caption={origin.photo.caption}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bab 02: Foto Kiri — Visi & Misi Kanan */}
+      <section data-nav-theme="light" className="border-t border-primary/12 bg-cream py-20 sm:py-28">
+        <div className="editorial-wrap">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="order-2 lg:order-1 lg:col-span-5">
+              <EditorialPhoto
+                src={philosophy.photo.image}
+                figure={philosophy.photo.figure}
+                aspect="portrait"
+                tone="deep"
+                photoHint={philosophy.photo.photoHint}
+                caption={philosophy.photo.caption}
+              />
+            </div>
+
+            <div className="order-1 lg:order-2 lg:col-span-7">
+              <SectionKicker index="BAB 02">Arah &amp; Prinsip</SectionKicker>
+              <div className="border-t border-primary/15 pt-6">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary/50">Visi</p>
+                <p className="mt-3 text-xl font-medium leading-snug tracking-[-0.02em] text-primary sm:text-2xl">
+                  Menjadi partner digital paling tepercaya untuk bertumbuhnya bisnis dan institusi
+                  di Indonesia melalui teknologi yang relevan.
+                </p>
+              </div>
+
+              <div className="mt-10">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary/50">Misi</p>
+                <ul className="mt-4 divide-y divide-primary/12 border-y border-primary/12">
+                  {missions.map((m, idx) => (
+                    <li key={m} className="flex items-baseline gap-5 py-4 text-sm leading-relaxed text-primary/80 sm:text-base">
+                      <span className="font-mono text-xs text-primary/45">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span>{m}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section data-nav-theme="dark" className="relative isolate overflow-hidden border-y border-primary/10 bg-primary text-cream">
-        <Spotlight>
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px py-24 sm:grid-cols-4">
-          {stats.map((stat) => (
-            <div key={stat.label} className="border-r border-cream px-6 py-4 text-center last:border-r-0">
-              <div className="text-5xl font-bold tracking-tight sm:text-6xl">
-                <CountUp value={stat.value} suffix={stat.suffix} />
+      {/* Jejak Angka */}
+      <section data-nav-theme="dark" className="bg-primary text-cream">
+        <div className="editorial-wrap py-16 sm:py-20">
+          <div className="grid grid-cols-2 gap-y-8 md:grid-cols-4 md:divide-x md:divide-cream/15">
+            {stats.map((stat) => (
+              <div key={stat.label} className="md:px-8 md:first:pl-0 md:last:pr-0">
+                <div className="text-4xl font-medium tracking-[-0.04em] sm:text-5xl">
+                  <CountUp value={stat.value} suffix={stat.suffix} />
+                </div>
+                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-pixel">
+                  {stat.label}
+                </p>
               </div>
-              <p className="mt-2 font-sans text-xs font-semibold uppercase tracking-wide text-cream">{stat.label}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-        </Spotlight>
       </section>
 
-      <section data-nav-theme="light" className="border-t border-primary/10 bg-cream py-24 sm:py-28 text-center">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <ScrollHeading
-            lines={['Tertarik bekerja', 'bersama kami?']}
-            className="text-center text-3xl font-bold tracking-tight sm:text-5xl"
+      {/* Budaya Tim & Ajakan Kolaborasi */}
+      <section data-nav-theme="light" className="bg-cream py-20 sm:py-28">
+        <div className="editorial-wrap">
+          <EditorialPhoto
+            src={culturePhoto.image}
+            figure={culturePhoto.figure}
+            aspect="cinema"
+            tone="soft"
+            photoHint={culturePhoto.photoHint}
+            caption={culturePhoto.caption}
+            parallaxOffset={36}
           />
-          <p className="mx-auto mt-4 max-w-xl font-light text-primary/60">
-            Mari ceritakan proyek Anda. Kami akan merespon dalam satu hari kerja.
-          </p>
-          <Link
-            to="/kontak"
-            className="mt-8 inline-flex items-center gap-2 border-2 border-primary/25 bg-primary px-8 py-4 text-sm font-bold uppercase tracking-wide text-cream shadow-[2px_2px_0_0_#093FB4] transition-colors hover:brightness-110"
-          >
-            Mulai Konsultasi
-          </Link>
+
+          <div className="mt-16 flex flex-col justify-between gap-6 border-t border-primary/15 pt-10 md:flex-row md:items-end">
+            <div>
+              <SectionKicker index="BAB 03">Kolaborasi</SectionKicker>
+              <RevealHeading
+                lines={['Tertarik bekerja bersama kami?']}
+                className="text-3xl font-medium leading-[1.06] tracking-[-0.03em] text-primary sm:text-4xl"
+              />
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-primary/70 sm:text-base">
+                Ceritakan kebutuhan proyek Anda. Tim kami akan merespons dalam satu hari kerja.
+              </p>
+            </div>
+            <Link
+              to="/kontak"
+              className="group inline-flex shrink-0 items-center gap-3 border border-primary bg-primary px-7 py-3.5 text-sm font-medium text-cream transition-colors duration-300 hover:bg-primary-deep hover:border-primary-deep"
+            >
+              <span>Mulai Konsultasi</span>
+              <PixelArrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </div>
         </div>
       </section>
     </div>

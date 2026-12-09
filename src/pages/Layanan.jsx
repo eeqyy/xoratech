@@ -1,21 +1,24 @@
 import { Link } from 'react-router-dom'
 import { PageHeader } from '../components/ui/SectionHeader'
-import ScrollReveal from '../components/motion/ScrollReveal'
-import ScrollHeading from '../components/motion/ScrollHeading'
-import TiltCard from '../components/motion/TiltCard'
+import RevealHeading from '../components/motion/RevealHeading'
 import { SectionKicker, ArrowLink } from '../components/ui/Button.jsx'
-import Spotlight from '../components/ui/Spotlight'
-import CardSpotlight from '../components/ui/CardSpotlight'
 import PixelArrow from '../components/ui/PixelArrow'
 import { services } from '../data/services'
 
 export default function LayananPage() {
   return (
     <div>
+      <title>Layanan Digital &amp; IT — Xora</title>
+      <meta
+        name="description"
+        content="Daftar lengkap layanan Xora: Website Development, Application Development (Android/iOS/Web App/ERP/POS), serta Software & IT Support."
+      />
+
       <PageHeader
+        index="01"
         kicker="Layanan"
         titleLines={['Solusi digital untuk', 'setiap kebutuhan']}
-        description="Dari halaman web sederhana hingga sistem infrastruktur lengkap — semua bisa disatukan dalam satu partner."
+        description="Dari halaman web sederhana hingga sistem infrastruktur lengkap — seluruhnya dibangun dalam satu standar kualitas yang sama."
       />
 
       {Object.values(services).map((cat, idx) => {
@@ -24,60 +27,89 @@ export default function LayananPage() {
           <section
             key={cat.slug}
             data-nav-theme={dark ? 'dark' : 'light'}
-            className={`relative isolate overflow-hidden py-24 sm:py-28 ${dark ? 'bg-primary text-cream' : 'bg-cream border-t border-primary/10'}`}
+            className={`py-16 sm:py-20 ${
+              dark ? 'bg-primary text-cream' : 'border-t border-primary/12 bg-cream text-primary'
+            }`}
           >
-            <Spotlight color={dark ? '255, 252, 251' : '9, 63, 180'} opacity={0.04}>
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <ScrollReveal>
-                <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-                  <div>
-                    <SectionKicker dark={dark}>{cat.kicker}</SectionKicker>
-                    <ScrollHeading
-                      lines={[cat.title]}
-                      className={`text-3xl font-bold tracking-tight sm:text-4xl ${dark ? 'text-cream' : ''}`}
-                    />
-                    <p className={`mt-3 max-w-xl ${dark ? 'text-cream' : 'text-primary/60'}`}>
-                      {cat.description}
-                    </p>
-                  </div>
+            <div className="editorial-wrap">
+              <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+                <div className="lg:col-span-7">
+                  <SectionKicker index={`0${idx + 1}`} dark={dark}>
+                    {cat.kicker}
+                  </SectionKicker>
+                  <RevealHeading
+                    lines={[cat.title]}
+                    className={`text-3xl font-medium tracking-[-0.03em] sm:text-4xl ${
+                      dark ? 'text-cream' : 'text-primary'
+                    }`}
+                  />
+                </div>
+                <div className="flex flex-col items-start gap-3 lg:col-span-5 lg:items-end lg:text-right">
+                  <p className={`max-w-md text-sm leading-relaxed ${dark ? 'text-cream/75' : 'text-primary/65'}`}>
+                    {cat.description}
+                  </p>
                   <ArrowLink to={`/layanan/${cat.slug}`} dark={dark}>
-                    Lihat semua {cat.title}
+                    Halaman {cat.title}
                   </ArrowLink>
                 </div>
-              </ScrollReveal>
+              </div>
 
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {cat.services.map((s) => (
-                  <TiltCard key={s.slug} intensity={6} className="h-full">
-                    <CardSpotlight className="h-full" color={dark ? '255, 252, 251' : '9, 63, 180'} opacity={dark ? 0.06 : 0.08}>
-                      <Link
-                        to={`/layanan/${cat.slug}/${s.slug}`}
-                        className={`group flex h-full flex-col justify-between border-2 p-6 text-primary transition-colors duration-200 ${
-                          dark
-                            ? 'border-cream bg-cream hover:border-cream/60'
-                            : 'border-primary/25 bg-cream shadow-[4px_4px_0_0_#093FB4] hover:border-primary/40'
+              {/* 3 kolom penuh memanfaatkan seluruh lebar tanpa gutter kiri kosong */}
+              <div
+                className={`mt-10 grid border-t sm:grid-cols-2 lg:grid-cols-3 ${
+                  dark ? 'border-cream/15' : 'border-primary/12'
+                }`}
+              >
+                {cat.services.map((s, sIdx) => (
+                  <Link
+                    key={s.slug}
+                    to={`/layanan/${cat.slug}/${s.slug}`}
+                    className={`group flex flex-col justify-between border-b py-6 transition-colors duration-300 sm:px-6 lg:border-r lg:[&:nth-child(3n)]:border-r-0 lg:[&:nth-child(3n+1)]:pl-0 lg:[&:nth-child(3n)]:pr-0 ${
+                      dark
+                        ? 'border-cream/15 hover:bg-cream/[0.04]'
+                        : 'border-primary/12 hover:bg-primary/[0.025]'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span
+                          className={`font-mono text-[11px] uppercase tracking-[0.14em] ${
+                            dark ? 'text-pixel/85' : 'text-primary/45'
+                          }`}
+                        >
+                          {String(sIdx + 1).padStart(2, '0')} · {s.timeline}
+                        </span>
+                        <PixelArrow
+                          className={`h-3.5 w-3.5 transition-all duration-300 group-hover:translate-x-1 ${
+                            dark ? 'text-cream/55 group-hover:text-cream' : 'text-primary/45 group-hover:text-primary'
+                          }`}
+                        />
+                      </div>
+                      <h3 className="mt-4 text-xl font-medium tracking-[-0.02em]">
+                        {s.title}
+                      </h3>
+                      <p
+                        className={`mt-2 text-sm leading-relaxed ${
+                          dark ? 'text-cream/70' : 'text-primary/65'
                         }`}
                       >
-                        <div>
-                          <div className="flex items-start justify-between">
-                            <span className="grid h-12 w-12 place-items-center border-2 border-primary/25 bg-primary font-pixel text-xl text-cream">
-                              {s.slug[0].toUpperCase()}
-                            </span>
-                            <PixelArrow className="h-4 w-4 text-primary transition-transform group-hover:translate-x-1" />
-                          </div>
-                          <h3 className="mt-5 text-xl font-bold">{s.title}</h3>
-                          <p className="mt-2 text-sm leading-relaxed text-primary/60">{s.short}</p>
-                        </div>
-                        <span className="mt-6 inline-block font-sans text-sm font-semibold uppercase tracking-wide text-primary">
-                          Lihat Detail →
-                        </span>
-                      </Link>
-                    </CardSpotlight>
-                  </TiltCard>
+                        {s.short}
+                      </p>
+                    </div>
+                    <div
+                      className={`mt-5 flex items-center justify-between border-t pt-3.5 font-mono text-[11px] uppercase tracking-[0.12em] ${
+                        dark ? 'border-cream/12 text-cream/75' : 'border-primary/10 text-primary/65'
+                      }`}
+                    >
+                      <span>Mulai {s.startingPrice}</span>
+                      <span className={dark ? 'group-hover:text-pixel' : 'group-hover:text-primary'}>
+                        Detail →
+                      </span>
+                    </div>
+                  </Link>
                 ))}
               </div>
             </div>
-            </Spotlight>
           </section>
         )
       })}

@@ -1,14 +1,12 @@
 import { useState } from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import ScrollHeading from '../components/motion/ScrollHeading'
-import TiltCard from '../components/motion/TiltCard'
+import RevealHeading from '../components/motion/RevealHeading'
 import { SectionKicker, PixelTag } from '../components/ui/Button.jsx'
-import Spotlight from '../components/ui/Spotlight'
-import CardSpotlight from '../components/ui/CardSpotlight'
 import Icon from '../components/ui/Icon'
 import PixelArrow from '../components/ui/PixelArrow'
 import { services, findService } from '../data/services'
+import { EASE } from '../components/motion/constants'
 
 export default function LayananDetailPage() {
   const { categorySlug, serviceSlug } = useParams()
@@ -33,47 +31,55 @@ export default function LayananDetailPage() {
 function CategoryLanding({ category }) {
   return (
     <div>
-      <section data-nav-theme="dark" className="relative isolate overflow-hidden bg-primary py-24 sm:py-28 text-cream">
-        <Spotlight>
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionKicker dark>{category.kicker}</SectionKicker>
-            <ScrollHeading
-              lines={[category.title]}
-              className="max-w-4xl text-4xl font-bold tracking-tight sm:text-6xl"
-            />
-            <p className="mt-5 max-w-2xl text-lg font-light text-cream/75">{category.description}</p>
+      <title>{`${category.title} — Layanan Xora`}</title>
+      <meta name="description" content={category.description} />
+
+      <section data-nav-theme="dark" className="bg-primary py-14 text-cream sm:py-20">
+        <div className="editorial-wrap">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <SectionKicker dark>{category.kicker}</SectionKicker>
+              <RevealHeading
+                as="h1"
+                lines={[category.title]}
+                className="text-4xl font-medium leading-[1.04] tracking-[-0.035em] text-cream sm:text-5xl"
+              />
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-base leading-relaxed text-cream/75 lg:ml-auto lg:max-w-md">
+                {category.description}
+              </p>
+            </div>
           </div>
-        </Spotlight>
+        </div>
       </section>
 
-      <section data-nav-theme="light" className="border-t border-primary/10 bg-cream py-24 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {category.services.map((s) => (
-              <TiltCard key={s.slug} intensity={6} className="h-full">
-                <CardSpotlight className="h-full">
-                  <Link
-                    to={`/layanan/${category.slug}/${s.slug}`}
-                    className="group flex h-full flex-col justify-between border-2 border-primary/25 bg-cream p-6 shadow-[4px_4px_0_0_#093FB4] transition-colors duration-200 hover:border-primary/40"
-                  >
-                    <div>
-                      <div className="flex items-start justify-between">
-                        <span className="grid h-12 w-12 place-items-center border-2 border-primary/25 bg-primary font-pixel text-xl text-cream">
-                          {s.slug[0].toUpperCase()}
-                        </span>
-                        <PixelArrow className="h-4 w-4 text-primary transition-transform group-hover:translate-x-1" />
-                      </div>
-                      <h3 className="mt-5 text-xl font-bold">{s.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-primary/60">{s.short}</p>
-                    </div>
-                    <div className="mt-6 flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-wide text-primary">
-                      <span>Buka Detail</span>
-                      <span className="h-2 w-2 bg-primary/40" />
-                      <span className="h-2 w-2 bg-primary/70" />
-                    </div>
-                  </Link>
-                </CardSpotlight>
-              </TiltCard>
+      <section data-nav-theme="light" className="bg-cream py-16 sm:py-20">
+        <div className="editorial-wrap">
+          <div className="grid border-t border-primary/12 sm:grid-cols-2 lg:grid-cols-3">
+            {category.services.map((s, idx) => (
+              <Link
+                key={s.slug}
+                to={`/layanan/${category.slug}/${s.slug}`}
+                className="group flex flex-col justify-between border-b border-primary/12 py-7 transition-colors duration-300 hover:bg-primary/[0.025] sm:px-6 lg:border-r lg:[&:nth-child(3n)]:border-r-0 lg:[&:nth-child(3n+1)]:pl-0 lg:[&:nth-child(3n)]:pr-0"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary/45">
+                      {String(idx + 1).padStart(2, '0')} · {s.timeline}
+                    </span>
+                    <PixelArrow className="h-3.5 w-3.5 text-primary/45 transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary" />
+                  </div>
+                  <h2 className="mt-4 text-xl font-medium tracking-[-0.02em] text-primary">
+                    {s.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-primary/65">{s.short}</p>
+                </div>
+                <div className="mt-6 flex items-center justify-between border-t border-primary/10 pt-3.5 font-mono text-[11px] uppercase tracking-[0.12em] text-primary/65">
+                  <span>Mulai {s.startingPrice}</span>
+                  <span className="group-hover:text-primary">Detail →</span>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -85,139 +91,192 @@ function CategoryLanding({ category }) {
 function ServiceDetail({ service, category }) {
   const [active, setActive] = useState(null)
   const faqs = [
-    ['Berapa waktu pengerjaannya?', 'Tergantung cakupan. Kami selalu memberikan estimasi jadwal di awal konsultasi dan update progress secara berkala.'],
-    ['Apakah biayanya bisa menyesuaikan budget?', 'Ya, kami menawarkan paket mulai dari yang esensial hingga full-featured sesuai kebutuhan dan skala bisnis Anda.'],
-    ['Apakah ada garansi?', 'Ya, semua proyek mendapatkan masa garansi perbaikan serta dukungan maintenance opsional setelah serah terima.'],
-    ['Bagaimana proses pembayarannya?', 'Pembayaran bertahap (DP, progress, dan pelunasan) dengan transparansi penuh di setiap milestone.'],
+    [
+      'Berapa waktu pengerjaannya?',
+      `Estimasi umum untuk ${service.title} berkisar ${service.timeline || 'sesuai cakupan'}. Kami selalu memberikan jadwal detail di awal konsultasi dan update progress secara berkala.`,
+    ],
+    [
+      'Apakah biayanya bisa menyesuaikan budget?',
+      'Ya, kami menawarkan paket mulai dari yang esensial hingga full-featured sesuai kebutuhan dan skala bisnis Anda.',
+    ],
+    [
+      'Apakah ada garansi?',
+      'Ya, semua proyek mendapatkan masa garansi perbaikan serta dukungan maintenance opsional setelah serah terima.',
+    ],
+    [
+      'Bagaimana proses pembayarannya?',
+      'Pembayaran bertahap (DP, progress, dan pelunasan) dengan transparansi penuh di setiap milestone.',
+    ],
   ]
 
   return (
     <div>
-      <section data-nav-theme="dark" className="relative isolate overflow-hidden bg-primary py-24 sm:py-28 text-cream">
-        <Spotlight>
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap items-center gap-3 font-sans text-sm font-semibold uppercase tracking-wide text-cream/60">
-              <Link to="/layanan" className="hover:text-cream">Layanan</Link>
-              <span className="text-cream/40">/</span>
-              <Link to={`/layanan/${category.slug}`} className="hover:text-cream">{category.title}</Link>
+      <title>{`${service.title} — ${category.title} · Xora`}</title>
+      <meta name="description" content={service.description} />
+
+      <section data-nav-theme="dark" className="bg-primary py-14 text-cream sm:py-20">
+        <div className="editorial-wrap">
+          <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-cream/60">
+            <Link to="/layanan" className="suki-link hover:text-cream">Layanan</Link>
+            <span aria-hidden="true">/</span>
+            <Link to={`/layanan/${category.slug}`} className="suki-link hover:text-cream">{category.title}</Link>
+          </nav>
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <RevealHeading
+                as="h1"
+                lines={[service.title]}
+                className="text-4xl font-medium leading-[1.04] tracking-[-0.035em] text-cream sm:text-5xl lg:text-[3.75rem]"
+              />
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                {['Fast Response', 'Garansi', 'Transparan'].map((tag) => (
+                  <PixelTag key={tag} dark>{tag}</PixelTag>
+                ))}
+              </div>
             </div>
-            <ScrollHeading lines={[service.title]} className="mt-6 max-w-4xl text-5xl font-bold tracking-tight sm:text-7xl" />
-            <p className="mt-6 max-w-2xl text-lg font-light leading-relaxed text-cream/75">
-              {service.description}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              {['Fast Response', 'Garansi', 'Transparan'].map((tag) => (
-                <PixelTag key={tag} dark>{tag}</PixelTag>
-              ))}
+            <div className="lg:col-span-5">
+              <p className="text-base leading-relaxed text-cream/80 lg:ml-auto lg:max-w-md">
+                {service.description}
+              </p>
             </div>
           </div>
-        </Spotlight>
+        </div>
       </section>
 
-      <section data-nav-theme="light" className="border-t border-primary/10 bg-cream py-24 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-3">
-            <div className="lg:col-span-2">
-              <div className="border-2 border-primary/10 bg-cream p-8 md:p-10">
-                <SectionKicker>Ketentuan</SectionKicker>
-                <h2 className="text-3xl font-bold tracking-tight">Apa yang Anda dapatkan</h2>
-                <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                  {service.features.map((f) => (
-                    <div key={f} className="flex items-start gap-3">
-                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center bg-primary text-cream"><Icon name="check" className="h-4 w-4" /></span>
-                      <span className="text-sm leading-relaxed">{f}</span>
+      <section data-nav-theme="light" className="bg-cream py-16 sm:py-20">
+        <div className="editorial-wrap">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <div className="border-t border-primary/15 pt-6">
+                <SectionKicker index="01">Cakupan Layanan</SectionKicker>
+                <h2 className="text-2xl font-medium tracking-[-0.025em] text-primary sm:text-3xl">
+                  Apa yang Anda dapatkan
+                </h2>
+                <div className="mt-7 divide-y divide-primary/12 border-y border-primary/12">
+                  {service.features.map((f, idx) => (
+                    <div key={f} className="flex items-center gap-4 py-3.5">
+                      <span className="font-mono text-[11px] text-primary/45">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="grid h-5 w-5 shrink-0 place-items-center bg-primary/10 text-primary">
+                        <Icon name="check" className="h-3.5 w-3.5" />
+                      </span>
+                      <span className="text-sm leading-relaxed text-primary sm:text-base">{f}</span>
                     </div>
                   ))}
-                </div>
-                  <div className="mt-10 flex flex-wrap gap-4">
-                    <Link
-                      to={`/kontak?layanan=${encodeURIComponent(service.title)}`}
-                      className="inline-flex items-center gap-2 border-2 border-primary/25 bg-primary px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-cream shadow-[2px_2px_0_0_#093FB4] transition-colors hover:brightness-110"
-                    >
-                      Pesan Layanan Ini
-                      <PixelArrow className="h-3.5 w-3.5 text-cream" />
-                    </Link>
-                    <Link
-                      to="/portofolio"
-                      className="inline-flex items-center border-2 border-primary/25 px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-primary transition-colors hover:bg-primary hover:text-cream"
-                    >
-                      Lihat Portofolio
-                    </Link>
-                  </div>
                 </div>
 
-              <div className="mt-12">
-                <SectionKicker>FAQ</SectionKicker>
-                <h2 className="text-2xl font-bold">Pertanyaan umum</h2>
-                <div className="mt-6 border-2 border-primary/10">
-                  {faqs.map((faq, i) => (
-                    <div key={i} className="border-b border-primary/10 last:border-b-0">
-                      <button
-                        className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left font-medium transition-colors hover:text-primary"
-                        onClick={() => setActive(active === i ? null : i)}
-                      >
-                        <span>{faq[0]}</span>
-                        <motion.span
-                          animate={{ rotate: active === i ? 45 : 0 }}
-                          className="font-pixel text-2xl text-primary"
+                <div className="mt-8 flex flex-wrap items-center gap-5">
+                  <Link
+                    to={`/kontak?layanan=${encodeURIComponent(`${category.title} — ${service.title}`)}`}
+                    className="group inline-flex items-center gap-3 border border-primary bg-primary px-7 py-3.5 text-sm font-medium text-cream transition-colors duration-300 hover:bg-primary-deep hover:border-primary-deep"
+                  >
+                    <span>Pesan Layanan Ini</span>
+                    <PixelArrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
+                  <Link
+                    to="/portofolio"
+                    className="suki-link pb-1 font-mono text-xs uppercase tracking-[0.14em] text-primary"
+                  >
+                    Lihat Portofolio
+                  </Link>
+                </div>
+              </div>
+
+              <div className="mt-14 border-t border-primary/15 pt-6">
+                <SectionKicker index="02">FAQ</SectionKicker>
+                <h2 className="text-2xl font-medium tracking-[-0.025em] text-primary">
+                  Pertanyaan umum
+                </h2>
+                <div className="mt-6 divide-y divide-primary/12 border-y border-primary/12">
+                  {faqs.map((faq, i) => {
+                    const isOpen = active === i
+                    const panelId = `faq-panel-${i}`
+                    return (
+                      <div key={faq[0]}>
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={panelId}
+                          className="flex w-full items-center justify-between gap-4 py-4 text-left text-base font-medium text-primary transition-colors hover:text-primary/80"
+                          onClick={() => setActive(isOpen ? null : i)}
                         >
-                          +
-                        </motion.span>
-                      </button>
-                      <AnimatePresence initial={false}>
-                        {active === i && (
-                          <motion.div
-                            key="answer"
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.32, ease: [0.76, 0, 0.24, 1] }}
-                            className="overflow-hidden"
+                          <span>{faq[0]}</span>
+                          <motion.span
+                            aria-hidden="true"
+                            animate={{ rotate: isOpen ? 45 : 0 }}
+                            transition={{ duration: 0.3, ease: EASE }}
+                            className="font-mono text-xl font-light text-primary/60"
                           >
-                            <p className="px-4 pb-4 text-sm leading-relaxed text-primary/60">{faq[1]}</p>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  ))}
+                            +
+                          </motion.span>
+                        </button>
+                        <AnimatePresence initial={false}>
+                          {isOpen && (
+                            <motion.div
+                              id={panelId}
+                              key="answer"
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.35, ease: EASE }}
+                              className="overflow-hidden"
+                            >
+                              <p className="pb-5 text-sm leading-relaxed text-primary/70">{faq[1]}</p>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    )
+                  })}
                 </div>
               </div>
             </div>
 
-            <aside className="lg:col-span-1">
-              <div className="sticky top-24 space-y-6">
-                <div className="border-2 border-primary/25 bg-primary p-6 text-cream">
-                  <div className="flex items-center justify-between">
-                    <p className="font-pixel text-sm uppercase tracking-widest text-cream">Mulai dari</p>
-                    <span className="flex gap-1">
-                      <span className="h-2 w-2 bg-cream" />
-                      <span className="h-2 w-2 bg-cream/40" />
-                      <span className="h-2 w-2 bg-cream/20" />
-                    </span>
-                  </div>
-                  <p className="mt-4 text-4xl font-bold">Rp 1,5jt</p>
-                  <p className="mt-2 text-sm text-cream">Harga sesuai kebutuhan. Diskusi gratis di awal.</p>
+            <aside className="lg:col-span-4">
+              <div className="sticky top-24 space-y-8">
+                <div className="bg-primary p-7 text-cream">
+                  <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-pixel">
+                    <span className="h-1.5 w-1.5 bg-pixel" />
+                    Mulai dari
+                  </p>
+                  <p className="mt-4 text-4xl font-medium tracking-[-0.035em]">{service.startingPrice || 'Rp 1,5jt'}</p>
+                  {service.timeline && (
+                    <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-cream/70">
+                      Estimasi: {service.timeline}
+                    </p>
+                  )}
+                  <p className="mt-3 text-sm leading-relaxed text-cream/75">
+                    Biaya menyesuaikan cakupan fitur. Diskusi &amp; estimasi awal gratis tanpa komitmen.
+                  </p>
                   <Link
-                    to={`/kontak?layanan=${encodeURIComponent(service.title)}`}
-                    className="mt-6 block border-2 border-cream bg-cream py-3 text-center font-sans text-sm font-bold uppercase tracking-wide text-primary transition-all hover:bg-primary hover:text-cream"
+                    to={`/kontak?layanan=${encodeURIComponent(`${category.title} — ${service.title}`)}`}
+                    className="mt-6 block border border-cream bg-cream py-3 text-center text-sm font-medium text-primary transition-colors duration-300 hover:bg-cream/90"
                   >
-                    Estimasi Gratis
+                    Minta Estimasi Gratis
                   </Link>
                 </div>
 
-                <div className="border-2 border-primary/25 bg-cream p-6">
-                  <h3 className="font-sans text-sm font-bold uppercase tracking-wide text-primary">Kategori</h3>
-                  <ul className="mt-4 space-y-1 text-sm">
+                <div className="border-t border-primary/15 pt-5">
+                  <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary/55">
+                    Layanan di {category.title}
+                  </h3>
+                  <ul className="mt-4 divide-y divide-primary/10 border-t border-primary/10 text-sm">
                     {category.services.map((s) => (
                       <li key={s.slug}>
                         <Link
                           to={`/layanan/${category.slug}/${s.slug}`}
-                          className={`flex items-center justify-between rounded-none p-2 transition-colors ${
-                            s.slug === service.slug ? 'bg-primary text-cream' : 'hover:bg-primary/5'
+                          className={`flex items-center justify-between py-2.5 transition-colors ${
+                            s.slug === service.slug
+                              ? 'font-medium text-primary'
+                              : 'text-primary/60 hover:text-primary'
                           }`}
                         >
-                          <span>{s.title}</span>
-                          <PixelArrow className="h-3 w-3" />
+                          <span className="flex items-center gap-2.5">
+                            {s.slug === service.slug && <span className="h-1.5 w-1.5 bg-primary" />}
+                            {s.title}
+                          </span>
+                          <PixelArrow className="h-3 w-3 opacity-50" />
                         </Link>
                       </li>
                     ))}

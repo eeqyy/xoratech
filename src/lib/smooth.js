@@ -6,17 +6,18 @@ export function useSmoothScroll() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduceMotion) return undefined
 
+    // Ritme scroll lebih tenang, berat, dan sinematik ala SUKI
     const lenis = new Lenis({
       autoRaf: false,
       anchors: true,
       smoothWheel: true,
       syncTouch: false,
       gestureOrientation: 'vertical',
-      wheelMultiplier: 1.05,
-      touchMultiplier: 1.4,
-      duration: 1.35,
+      wheelMultiplier: 0.85,
+      touchMultiplier: 1.2,
+      duration: 1.55,
       easing: (t) => 1 - Math.pow(1 - t, 3),
-      lerp: 0.075,
+      lerp: 0.065,
     })
     window.__lenis = lenis
 
@@ -39,7 +40,7 @@ export function scrollToTop(immediate = true) {
   const lenis = window.__lenis
   if (lenis) {
     if (immediate) lenis.scrollTo(0, { immediate: true, force: true })
-    else lenis.scrollTo(0, { duration: 0.9, easing: (t) => 1 - Math.pow(1 - t, 3) })
+    else lenis.scrollTo(0, { duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 3) })
   } else {
     window.scrollTo({ top: 0, behavior: immediate ? 'auto' : 'smooth' })
   }
@@ -48,6 +49,7 @@ export function scrollToTop(immediate = true) {
 export function lenisStop() {
   window.__lenis?.stop()
 }
+
 export function lenisStart() {
   window.__lenis?.start()
 }
@@ -55,14 +57,9 @@ export function lenisStart() {
 export function scrollToTarget(target) {
   const lenis = window.__lenis
   if (lenis) {
-    lenis.scrollTo(target, { duration: 1.2 })
+    lenis.scrollTo(target, { duration: 1.35 })
   } else {
     const el = typeof target === 'string' ? document.querySelector(target) : target
     el?.scrollIntoView({ behavior: 'smooth' })
   }
-}
-
-export default function SmoothScroll() {
-  useSmoothScroll()
-  return null
 }

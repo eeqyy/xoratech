@@ -10,6 +10,8 @@ export const services = {
       {
         slug: 'company-profile',
         title: 'Company Profile',
+        startingPrice: 'Rp 2,5jt',
+        timeline: '7 – 14 hari kerja',
         short: 'Situs resmi perusahaan untuk membangun kredibilitas dan branding.',
         description:
           'Website company profile profesional dengan desain modern, halaman profil, layanan, portofolio, dan kontak — plus optimasi SEO agar brand Anda semakin dipercaya.',
@@ -24,6 +26,8 @@ export const services = {
       {
         slug: 'landing-page',
         title: 'Landing Page',
+        startingPrice: 'Rp 1,5jt',
+        timeline: '3 – 7 hari kerja',
         short: 'Halaman satu layar yang dirancang untuk konversi iklan.',
         description:
           'Landing page berkonversi tinggi untuk kampanye marketing, peluncuran produk, atau iklan. Satu tujuan utama, halaman super cepat, dan data leads terukur.',
@@ -38,6 +42,8 @@ export const services = {
       {
         slug: 'website-sekolah',
         title: 'Website Sekolah',
+        startingPrice: 'Rp 3,5jt',
+        timeline: '10 – 21 hari kerja',
         short: 'Portal PPDB, berita, dan kegiatan sekolah dalam satu situs.',
         description:
           'Website sekolah dengan sistem PPDB online, berita akademik, galeri, profil guru, dan manajemen konten yang mudah dikelola admin sekolah.',
@@ -52,6 +58,8 @@ export const services = {
       {
         slug: 'website-desa',
         title: 'Website Desa',
+        startingPrice: 'Rp 3jt',
+        timeline: '10 – 18 hari kerja',
         short: 'Portal desa dengan layanan administrasi dan transparansi.',
         description:
           'Website desa modern: profil wilayah, layanan surat online, potensi UMKM dan wisata, serta transparansi informasi dana desa sesuai regulasi.',
@@ -66,6 +74,8 @@ export const services = {
       {
         slug: 'website-umkm',
         title: 'Website UMKM',
+        startingPrice: 'Rp 1,5jt',
+        timeline: '5 – 10 hari kerja',
         short: 'Katalog dan profil online untuk usaha kecil-menengah.',
         description:
           'Website UMKM yang terjangkau: tampilkan produk, katalog, dan cara pembelian langsung lewat WhatsApp atau marketplace — mudah dioperasikan sendiri.',
@@ -80,6 +90,8 @@ export const services = {
       {
         slug: 'website-pemerintahan',
         title: 'Website Pemerintahan',
+        startingPrice: 'Rp 6jt',
+        timeline: '14 – 30 hari kerja',
         short: 'Website instansi publik yang informatif dan transparan.',
         description:
           'Website instansi pemerintah sesuai standar aksesibilitas: layanan daring, berita resmi, dokumen publik, dan kolom pengaduan yang rapi dan aman.',
@@ -94,6 +106,8 @@ export const services = {
       {
         slug: 'e-commerce',
         title: 'E-Commerce',
+        startingPrice: 'Rp 5jt',
+        timeline: '14 – 30 hari kerja',
         short: 'Toko online lengkap: katalog, checkout, sampai pembayaran.',
         description:
           'Toko online end-to-end dengan katalog produk, keranjang belanja, berbagai metode pembayaran, dan integrasi pengiriman — siap dikelola dari kecil hingga enterprise.',
@@ -108,6 +122,8 @@ export const services = {
       {
         slug: 'custom-website',
         title: 'Custom Website',
+        startingPrice: 'Rp 5jt',
+        timeline: '2 – 6 minggu',
         short: 'Website dengan fitur khusus sesuai kebutuhan unik Anda.',
         description:
           'Butuh fitur yang tidak ada di template? Kami bangun website custom: portal khusus, sistem integrasi, atau arsitektur yang dirancang untuk kebutuhan spesifik Anda.',
@@ -132,6 +148,8 @@ export const services = {
       {
         slug: 'aplikasi-android',
         title: 'Aplikasi Android',
+        startingPrice: 'Rp 8jt',
+        timeline: '4 – 8 minggu',
         short: 'Aplikasi native Android siap rilis di Google Play Store.',
         description:
           'Aplikasi Android native dengan performa mulus, UI modern, notifikasi push, dan optimasi agar segera lolos publikasi di Google Play Store.',
@@ -146,6 +164,8 @@ export const services = {
       {
         slug: 'aplikasi-ios',
         title: 'Aplikasi iOS',
+        startingPrice: 'Rp 10jt',
+        timeline: '4 – 8 minggu',
         short: 'Aplikasi iOS berkualitas standar App Store.',
         description:
           'Aplikasi iOS native dengan performa optimal, keamanan sesuai pedoman Apple, dan siap submission ke App Store.',
@@ -160,6 +180,8 @@ export const services = {
       {
         slug: 'web-application',
         title: 'Web Application',
+        startingPrice: 'Rp 6jt',
+        timeline: '3 – 6 minggu',
         short: 'Aplikasi berbasis web cepat, aman, dan responsif.',
         description:
           'Web application untuk otomasi proses bisnis, diakses dari perangkat apa pun tanpa perlu instalasi, dengan data yang tersinkron real-time.',
@@ -174,6 +196,8 @@ export const services = {
       {
         slug: 'sistem-informasi',
         title: 'Sistem Informasi',
+        startingPrice: 'Rp 8jt',
+        timeline: '4 – 8 minggu',
         short: 'Sistem manajemen data institusi: akademik, kepegawaian, aset.',
         description:
           'Sistem informasi terpusat untuk institusi — akademik, kepegawaian, aset, dan arsip — semuanya terkontrol dengan role dan laporan otomatis.',
@@ -188,6 +212,8 @@ export const services = {
       {
         slug: 'dashboard-admin',
         title: 'Dashboard Admin',
+        startingPrice: 'Rp 5jt',
+        timeline: '2 – 4 minggu',
         short: 'Dashboard visual untuk memantau bisnis Anda real-time.',
         description:
           'Dashboard admin dengan grafik interaktif, data real-time, dan menu manajemen lengkap untuk memantau dan mengontrol bisnis dalam satu layar.',
@@ -202,6 +228,8 @@ export const services = {
       {
         slug: 'erp-sederhana',
         title: 'ERP Sederhana',
+        startingPrice: 'Rp 12jt',
+        timeline: '5 – 10 minggu',
         short: 'Sistem ERP ringan untuk inventori, penjualan, & keuangan.',
         description:
           'ERP sederhana untuk bisnis kecil-menengah: kelola inventori, pembelian, penjualan, hingga laporan keuangan dalam satu sistem terpadu.',
@@ -216,6 +244,8 @@ export const services = {
       {
         slug: 'pos-kasir',
         title: 'POS (Kasir)',
+        startingPrice: 'Rp 4,5jt',
+        timeline: '2 – 4 minggu',
         short: 'Aplikasi kasir modern untuk toko, kafe, dan restoran.',
         description:
           'Aplikasi kasir yang cepat: transaksi kilat, cetak struk, manajemen produk, dan laporan harian — jalan di desktop/Android dan tahan saat offline.',
@@ -240,6 +270,8 @@ export const services = {
       {
         slug: 'instalasi-server',
         title: 'Instalasi Server',
+        startingPrice: 'Rp 1,5jt',
+        timeline: '1 – 3 hari kerja',
         short: 'Setup server VPS/dedicated + hardening keamanan.',
         description:
           'Instalasi server mandiri dari nol: VPS/dedicated, web server, SSL, dan hardening keamanan plus monitoring untuk kesiapan produksi.',
@@ -254,7 +286,9 @@ export const services = {
       {
         slug: 'maintenance-website',
         title: 'Maintenance Website',
-        short: 'Rawat website agar tetap aman, cepat, dan berkaya.',
+        startingPrice: 'Rp 750rb/bln',
+        timeline: 'Berjalan bulanan',
+        short: 'Rawat website agar tetap aman, cepat, dan terjaga.',
         description:
           'Pemeliharaan rutin: update sistem, backup, monitoring, perbaikan kecil, dan laporan berkala agar website Anda selalu prima dan aman.',
         features: [
@@ -268,7 +302,9 @@ export const services = {
       {
         slug: 'maintenance-aplikasi',
         title: 'Maintenance Aplikasi',
-        short: 'Jaga aplikasi app & web tetap stabil dan compatible.',
+        startingPrice: 'Rp 1,5jt/bln',
+        timeline: 'Berjalan bulanan',
+        short: 'Jaga aplikasi mobile & web tetap stabil dan kompatibel.',
         description:
           'Menjaga aplikasi tetap stabil: update dependency, monitor log, perbaiki crash, dan pastikan tetap kompatibel dengan platform terbaru.',
         features: [
@@ -282,20 +318,24 @@ export const services = {
       {
         slug: 'perbaikan-bug',
         title: 'Perbaikan Bug',
+        startingPrice: 'Rp 500rb',
+        timeline: '1 – 5 hari kerja',
         short: 'Diagnosa dan fix gangguan pada aplikasi/website Anda.',
         description:
-          'Kami telusuri, diagnos, dan perbaiki bug pada sistem yang sudah berjalan tanpa ribet — dengan estimasi, testing, dan dokumentasi hasil.',
+          'Kami telusuri, diagnosa, dan perbaiki bug pada sistem yang sudah berjalan tanpa ribet — dengan estimasi, testing, dan dokumentasi hasil.',
         features: [
           'Diagnosa & tracing masalah',
           'Perbaikan front & back-end',
           'Pengujian regresi',
           'Patch keamanan',
-          'Jelas & jadwal tersampaikan',
+          'Jadwal & hasil jelas tersampaikan',
         ],
       },
       {
         slug: 'konsultasi-it',
         title: 'Konsultasi IT',
+        startingPrice: 'Rp 750rb',
+        timeline: '1 – 3 sesi',
         short: 'Konsultasi arsitektur sistem dan strategi digitalisasi.',
         description:
           'Pendampingan memilih teknologi, merancang arsitektur, dan menyusun roadmap digitalisasi sesuai kebutuhan dan budget bisnis Anda.',
@@ -310,6 +350,8 @@ export const services = {
       {
         slug: 'backup-data',
         title: 'Backup Data',
+        startingPrice: 'Rp 750rb',
+        timeline: '1 – 2 hari kerja',
         short: 'Backup otomatis database & file penting dengan aman.',
         description:
           'Solusi backup terjadwal ke lokasi aman, dengan prosedur restore yang teruji — agar data bisnis tetap aman dari insiden tak terduga.',
@@ -324,7 +366,9 @@ export const services = {
       {
         slug: 'migrasi-server',
         title: 'Migrasi Server',
-        short: 'Pindah server dengan tanpa downtime dan tanpa data hilang.',
+        startingPrice: 'Rp 1,5jt',
+        timeline: '1 – 3 hari kerja',
+        short: 'Pindah server tanpa downtime dan tanpa data hilang.',
         description:
           'Migrasi website, database, dan email ke server baru dengan perencanaan presisi, verifikasi menyeluruh, dan rencana rollback jika diperlukan.',
         features: [
@@ -338,6 +382,8 @@ export const services = {
       {
         slug: 'optimasi-performa',
         title: 'Optimasi Performa',
+        startingPrice: 'Rp 1,5jt',
+        timeline: '3 – 7 hari kerja',
         short: 'Percepat website & aplikasi untuk pengalaman terbaik.',
         description:
           'Audit dan optimasi kecepatan: caching, kompresi aset, tuning database, dan CDN agar skor Core Web Vitals tinggi dan user betah.',
@@ -352,9 +398,11 @@ export const services = {
       {
         slug: 'setup-domain-hosting',
         title: 'Setup Domain & Hosting',
+        startingPrice: 'Rp 500rb',
+        timeline: '1 hari kerja',
         short: 'Belikan, pasang, dan uruskan domain & hosting Anda.',
         description:
-          'Pengurusan lengkap: pilih bagian, daftar domain, pasang nameserver, SSL, dan konfigurasi email — tinggal pakai tanpa pusing teknis.',
+          'Pengurusan lengkap: pilih nama domain, registrasi, pasang nameserver, SSL, dan konfigurasi email — tinggal pakai tanpa pusing teknis.',
         features: [
           'Pengadaan domain yang tepat',
           'Setup hosting VPS/shared',
@@ -366,9 +414,11 @@ export const services = {
       {
         slug: 'email-bisnis',
         title: 'Email Bisnis',
+        startingPrice: 'Rp 500rb',
+        timeline: '1 – 2 hari kerja',
         short: 'Email profesional @nama-perusahaan.com.',
         description:
-          'Setup email bisnis ber-domain sendiri, konfigurasi SPAM/DKIM/DMARC, alias, dan migrasi email lama tanpa kehilangan pesan.',
+          'Setup email bisnis ber-domain sendiri, konfigurasi SPF/DKIM/DMARC, alias, dan migrasi email lama tanpa kehilangan pesan.',
         features: [
           'Setup Google Workspace / Zoho',
           'SPF, DKIM & DMARC',

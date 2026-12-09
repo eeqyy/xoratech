@@ -1,58 +1,60 @@
 import { Link } from 'react-router-dom'
-import Magnetic from './Magnetic'
 import PixelArrow from './PixelArrow'
 
-export default function Button({ children, to, href, magnetic = false, variant = 'primary', size = 'md', className = '', ...props }) {
+export default function Button({
+  children,
+  to,
+  href,
+  variant = 'primary',
+  size = 'md',
+  className = '',
+  ...props
+}) {
   const base =
-    ' inline-flex items-center justify-center gap-2 border-2 font-sans font-semibold uppercase tracking-wide transition-colors duration-150'
+    'inline-flex items-center justify-center gap-2.5 border font-sans font-medium tracking-[-0.01em] transition-colors duration-300'
   const variants = {
-    primary: 'bg-primary text-cream border-primary/25 shadow-[2px_2px_0_0_#093FB4] hover:brightness-110',
-    outline:
-      'bg-transparent text-primary border-primary/25 shadow-[2px_2px_0_0_#093FB4] hover:bg-primary hover:text-cream',
-    dark: 'bg-primary text-cream border-primary/25 shadow-[2px_2px_0_0_#093FB4] hover:bg-primary',
-    cream: 'bg-cream text-primary border-primary/25 shadow-[2px_2px_0_0_#fffcfb] hover:bg-primary',
-    pixel: 'bg-cream text-primary border-primary/25 shadow-[2px_2px_0_0_#fffcfb] hover:bg-cream',
+    primary: 'border-primary bg-primary text-cream hover:bg-primary-deep hover:border-primary-deep',
+    outline: 'border-primary/25 bg-transparent text-primary hover:border-primary hover:bg-primary hover:text-cream',
+    dark: 'border-cream bg-cream text-primary hover:bg-cream/90',
+    cream: 'border-cream bg-cream text-primary hover:bg-cream/90',
+    pixel: 'border-cream/35 bg-transparent text-cream hover:border-cream hover:bg-cream hover:text-primary',
   }
   const sizes = {
     sm: 'px-4 py-2 text-xs',
     md: 'px-6 py-3 text-sm',
     lg: 'px-8 py-4 text-sm',
   }
-  const cls = `${base} ${variants[variant]} ${sizes[size]} ${className}`
+  const cls = `${base} ${variants[variant] || variants.primary} ${sizes[size]} ${className}`
 
-  let el
   if (to) {
-    el = (
+    return (
       <Link to={to} className={cls} {...props}>
         {children}
       </Link>
     )
-  } else if (href) {
-    el = (
+  }
+  if (href) {
+    return (
       <a href={href} className={cls} {...props}>
         {children}
       </a>
     )
-  } else {
-    el = (
-      <button className={cls} {...props}>
-        {children}
-      </button>
-    )
   }
-
-  if (!magnetic) return el
-  return <Magnetic>{el}</Magnetic>
+  return (
+    <button type="button" className={cls} {...props}>
+      {children}
+    </button>
+  )
 }
 
 export function PixelTag({ children, className = '', dark = false }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 border px-2.5 py-1 font-pixel text-base uppercase tracking-[0.2em] ${
-        dark ? 'border-cream text-cream' : 'border-primary/30 text-primary'
+      className={`inline-flex items-center gap-2 border px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] ${
+        dark ? 'border-cream/25 text-cream/85' : 'border-primary/20 text-primary/80'
       } ${className}`}
     >
-      <span className={`h-1.5 w-1.5 ${dark ? 'bg-cream' : 'bg-primary'}`} />
+      <span className={`h-1.5 w-1.5 ${dark ? 'bg-pixel' : 'bg-primary/50'}`} />
       {children}
     </span>
   )
@@ -62,26 +64,26 @@ export function ArrowLink({ to, children, dark = false, className = '' }) {
   return (
     <Link
       to={to}
-      className={`group inline-flex items-center gap-2 font-bold tracking-wide ${
+      className={`group suki-link inline-flex items-center gap-2.5 pb-1 font-mono text-xs uppercase tracking-[0.14em] ${
         dark ? 'text-cream' : 'text-primary'
       } ${className}`}
     >
-      <span className="border-b-2 border-current pb-0.5">{children}</span>
-      <PixelArrow className="h-3 w-3 transition-transform group-hover:translate-x-1" />
+      <span>{children}</span>
+      <PixelArrow className="h-3 w-3 transition-transform duration-500 group-hover:translate-x-1" />
     </Link>
   )
 }
 
-export function SectionKicker({ children, dark = false, className = '' }) {
+export function SectionKicker({ children, index, dark = false, className = '' }) {
   return (
     <p
-      className={`mb-4 flex items-center gap-3 font-pixel text-xl uppercase tracking-[0.35em] ${
-        dark ? 'text-cream' : 'text-primary'
+      className={`mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] ${
+        dark ? 'text-cream/70' : 'text-primary/65'
       } ${className}`}
     >
-      <span className={`h-2 w-2 ${dark ? 'bg-cream' : 'bg-primary'}`} />
-      {children}
-      <span className={`h-2 w-2 ${dark ? 'bg-cream' : 'bg-primary'}`} />
+      <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 ${dark ? 'bg-pixel' : 'bg-primary'}`} />
+      {index && <span className={dark ? 'text-cream/40' : 'text-primary/40'}>{index}</span>}
+      <span>{children}</span>
     </p>
   )
 }
@@ -89,19 +91,19 @@ export function SectionKicker({ children, dark = false, className = '' }) {
 export function Marquee({ items, dark = false, className = '' }) {
   return (
     <div className={`marquee-fade relative overflow-hidden whitespace-nowrap ${className}`}>
-      <div className="animate-marquee inline-flex w-max items-center gap-8">
+      <div className="animate-marquee inline-flex w-max items-center gap-10">
         {[0, 1].map((dup) => (
-          <div key={dup} className="inline-flex items-center gap-8" aria-hidden={dup === 1}>
+          <div key={dup} className="inline-flex items-center gap-10" aria-hidden={dup === 1}>
             {items.map((item, i) => (
-              <span key={i} className="inline-flex items-center gap-8">
+              <span key={i} className="inline-flex items-center gap-10">
                 <span
-                  className={`inline-block font-pixel text-2xl uppercase tracking-wider transition-transform duration-200 hover:scale-110 ${
-                    dark ? 'text-cream' : 'text-primary/60'
+                  className={`inline-block font-mono text-xs uppercase tracking-[0.18em] ${
+                    dark ? 'text-cream/75' : 'text-primary/60'
                   }`}
                 >
                   {item}
                 </span>
-                <span className={`inline-block h-3 w-3 ${dark ? 'bg-cream' : 'bg-primary'}`} />
+                <span className={`inline-block h-1 w-1 ${dark ? 'bg-pixel/70' : 'bg-primary/30'}`} />
               </span>
             ))}
           </div>

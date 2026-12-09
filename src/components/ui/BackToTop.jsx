@@ -17,15 +17,16 @@ export default function BackToTop() {
     <AnimatePresence>
       {show && (
         <motion.button
-          onClick={() => void scrollToTop()}
+          type="button"
+          onClick={() => void scrollToTop(false)}
           aria-label="Kembali ke atas"
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 24 }}
-          transition={{ duration: 0.25 }}
-          className="fixed bottom-6 right-6 z-40 inline-flex h-12 w-12 items-center justify-center border-2 border-primary/25 bg-primary text-cream shadow-[2px_2px_0_0_#093FB4] transition-colors hover:brightness-110"
+          exit={{ opacity: 0, y: 12 }}
+          transition={{ duration: 0.35 }}
+          className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center border border-primary/25 bg-cream/90 text-primary backdrop-blur-md transition-colors duration-300 hover:border-primary hover:bg-primary hover:text-cream"
         >
-          <PixelArrow direction="u" className="h-4 w-4 text-cream" />
+          <PixelArrow direction="u" className="h-3.5 w-3.5" />
         </motion.button>
       )}
     </AnimatePresence>

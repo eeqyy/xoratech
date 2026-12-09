@@ -3,12 +3,12 @@ import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { PageHeader } from '../components/ui/SectionHeader'
 import { PixelTag } from '../components/ui/Button.jsx'
-import CardSpotlight from '../components/ui/CardSpotlight'
 import Icon from '../components/ui/Icon'
 import PixelArrow from '../components/ui/PixelArrow'
 import { submitMessage, isSupabaseConfigured } from '../lib/supabase'
 import { allServices } from '../data/services'
 import { site, getWhatsAppUrl } from '../data/site'
+import { EASE } from '../components/motion/constants'
 
 const budgets = ['< 1 Juta', '1 - 5 Juta', '5 - 20 Juta', '> 20 Juta', 'Belum Tahu']
 
@@ -60,7 +60,6 @@ export default function KontakPage() {
     e.preventDefault()
     setStatus({ type: '', message: '' })
 
-    // Jika honeypot terisi oleh bot, abaikan secara halus tanpa menulis ke database
     if (form.website.trim()) {
       setStatus({
         type: 'success',
@@ -98,12 +97,14 @@ export default function KontakPage() {
   }
 
   const inputCls =
-    'w-full border-2 border-primary/25 bg-cream px-4 py-3 text-sm text-primary placeholder:text-primary/60 outline-none transition-colors focus:border-primary focus:shadow-[2px_2px_0_0_#093FB4]'
+    'w-full border-b border-primary/25 bg-transparent px-0 py-3 text-sm text-primary placeholder:text-primary/40 outline-none transition-colors duration-300 focus:border-primary'
+  const labelCls =
+    'block font-mono text-[11px] uppercase tracking-[0.16em] text-primary/60'
 
   const contactCards = [
-    { icon: 'mail', label: 'Email', value: site.email, href: `mailto:${site.email}`, external: false },
-    { icon: 'whatsapp', label: 'WhatsApp', value: site.whatsappDisplay, href: getWhatsAppUrl(), external: true },
-    { icon: 'map-pin', label: 'Alamat', value: site.address, href: null, external: false },
+    { label: 'Email', value: site.email, href: `mailto:${site.email}`, external: false },
+    { label: 'WhatsApp', value: site.whatsappDisplay, href: getWhatsAppUrl(), external: true },
+    { label: 'Alamat', value: site.address, href: null, external: false },
   ]
 
   return (
@@ -115,37 +116,37 @@ export default function KontakPage() {
       />
 
       <PageHeader
+        index="04"
         kicker="Kontak"
         titleLines={['Mari kita mulai', 'proyek Anda']}
-        description="Ceritakan kebutuhan Anda. Tim kami akan menghubungi Anda dalam 1x24 jam kerja."
+        description="Ceritakan kebutuhan Anda secara singkat. Tim kami akan menghubungi kembali dalam 1×24 jam kerja."
       />
 
-      <section data-nav-theme="light" className="border-t border-primary/10 bg-cream py-24 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-5">
-            <div className="lg:col-span-2">
-              <h2 className="text-2xl font-bold">Info Kontak</h2>
-              <div className="mt-6 space-y-4">
-                {contactCards.map(({ icon, label, value, href, external }) => (
-                  <CardSpotlight key={label}>
-                    <div className="border-2 border-primary/10 bg-cream p-4">
-                      <p className="flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-wide text-primary">
-                        <Icon name={icon} className="h-4 w-4" />
-                        {label}
-                      </p>
-                      {href ? (
-                        <a
-                          href={href}
-                          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                          className="mt-1 block font-medium text-primary hover:underline"
-                        >
-                          {value}
-                        </a>
-                      ) : (
-                        <p className="mt-1 font-medium text-primary">{value}</p>
-                      )}
-                    </div>
-                  </CardSpotlight>
+      <section data-nav-theme="light" className="bg-cream py-14 sm:py-20">
+        <div className="editorial-wrap">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary/55">
+                Info Kontak
+              </h2>
+              <div className="mt-6 divide-y divide-primary/12 border-y border-primary/12">
+                {contactCards.map(({ label, value, href, external }) => (
+                  <div key={label} className="py-5">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-primary/50">
+                      {label}
+                    </p>
+                    {href ? (
+                      <a
+                        href={href}
+                        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        className="suki-link mt-1.5 text-base font-medium text-primary"
+                      >
+                        {value}{external ? ' ↗' : ''}
+                      </a>
+                    ) : (
+                      <p className="mt-1.5 text-base font-medium text-primary">{value}</p>
+                    )}
+                  </div>
                 ))}
               </div>
               <div className="mt-8 flex flex-wrap gap-2">
@@ -154,19 +155,18 @@ export default function KontakPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-3">
+            <div className="lg:col-span-8">
               <form
                 onSubmit={handleSubmit}
-                className="border-2 border-primary/25 bg-cream p-6 shadow-[4px_4px_0_0_#093FB4] sm:p-8"
+                className="border-t border-primary/15 pt-8 lg:pl-8"
               >
                 {!isSupabaseConfigured && (
-                  <div className="mb-6 border-2 border-amber-500 bg-amber-50 p-4 text-sm text-amber-800">
-                    <strong>Mode demo:</strong> tambahkan VITE_SUPABASE_URL &amp; VITE_SUPABASE_ANON_KEY di file
-                    .env untuk menyimpan pesan ke database.
+                  <div className="mb-8 border border-amber-500/60 bg-amber-50/70 p-4 text-sm text-amber-900">
+                    <strong>Mode demo:</strong> tambahkan <code>VITE_SUPABASE_URL</code> &amp;{' '}
+                    <code>VITE_SUPABASE_ANON_KEY</code> di file <code>.env</code> untuk menyimpan pesan ke database.
                   </div>
                 )}
 
-                {/* Honeypot anti-spam */}
                 <div className="sr-only" aria-hidden="true">
                   <label htmlFor="website">Website</label>
                   <input
@@ -180,11 +180,9 @@ export default function KontakPage() {
                   />
                 </div>
 
-                <div className="grid gap-5 sm:grid-cols-2">
+                <div className="grid gap-8 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block font-sans text-sm font-semibold uppercase tracking-wide text-primary" htmlFor="name">
-                      Nama
-                    </label>
+                    <label className={labelCls} htmlFor="name">Nama</label>
                     <input
                       id="name"
                       name="name"
@@ -198,9 +196,7 @@ export default function KontakPage() {
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block font-sans text-sm font-semibold uppercase tracking-wide text-primary" htmlFor="email">
-                      Email
-                    </label>
+                    <label className={labelCls} htmlFor="email">Email</label>
                     <input
                       id="email"
                       name="email"
@@ -215,9 +211,7 @@ export default function KontakPage() {
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block font-sans text-sm font-semibold uppercase tracking-wide text-primary" htmlFor="phone">
-                      No. WhatsApp
-                    </label>
+                    <label className={labelCls} htmlFor="phone">No. WhatsApp</label>
                     <input
                       id="phone"
                       name="phone"
@@ -231,9 +225,7 @@ export default function KontakPage() {
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block font-sans text-sm font-semibold uppercase tracking-wide text-primary" htmlFor="budget">
-                      Estimasi Budget
-                    </label>
+                    <label className={labelCls} htmlFor="budget">Estimasi Budget</label>
                     <select id="budget" name="budget" value={form.budget} onChange={handleChange} className={inputCls}>
                       <option value="">Pilih range budget</option>
                       {budgets.map((b) => (
@@ -243,10 +235,8 @@ export default function KontakPage() {
                   </div>
                 </div>
 
-                <div className="mt-5">
-                  <label className="mb-1.5 block font-sans text-sm font-semibold uppercase tracking-wide text-primary" htmlFor="service">
-                    Layanan yang diinginkan
-                  </label>
+                <div className="mt-8">
+                  <label className={labelCls} htmlFor="service">Layanan yang diinginkan</label>
                   <select id="service" name="service" value={form.service} onChange={handleChange} className={inputCls}>
                     <option value="">— Pilih layanan —</option>
                     {allServiceOptions.map((opt) => (
@@ -255,10 +245,8 @@ export default function KontakPage() {
                   </select>
                 </div>
 
-                <div className="mt-5">
-                  <label className="mb-1.5 block font-sans text-sm font-semibold uppercase tracking-wide text-primary" htmlFor="message">
-                    Keperluan
-                  </label>
+                <div className="mt-8">
+                  <label className={labelCls} htmlFor="message">Keperluan</label>
                   <textarea
                     id="message"
                     name="message"
@@ -275,17 +263,17 @@ export default function KontakPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="mt-6 inline-flex w-full items-center justify-center gap-3 border-2 border-primary/25 bg-primary px-8 py-4 text-sm font-bold uppercase tracking-wide text-cream shadow-[2px_2px_0_0_#093FB4] transition-colors hover:brightness-110 disabled:opacity-60 sm:w-auto"
+                  className="group mt-10 inline-flex w-full items-center justify-center gap-3 border border-primary bg-primary px-8 py-4 text-sm font-medium text-cream transition-colors duration-300 hover:bg-primary-deep hover:border-primary-deep disabled:opacity-60 sm:w-auto"
                 >
                   {submitting ? (
                     <>
-                      <span className="h-3 w-3 animate-spin border-2 border-cream/40 border-t-cream" />
+                      <span className="h-3 w-3 animate-spin border border-cream/40 border-t-cream" />
                       Mengirim...
                     </>
                   ) : (
                     <>
-                      Kirim Pesan
-                      <PixelArrow className="h-3.5 w-3.5 text-cream" />
+                      <span>Kirim Pesan</span>
+                      <PixelArrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                     </>
                   )}
                 </button>
@@ -301,35 +289,35 @@ export default function KontakPage() {
             key="toast"
             role="status"
             aria-live="polite"
-            initial={{ opacity: 0, y: -24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -16, scale: 0.96 }}
-            transition={{ duration: 0.3, ease: [0.76, 0, 0.24, 1] }}
-            className={`fixed right-6 top-20 z-[70] flex max-w-sm items-start gap-3 border-2 p-4 shadow-[4px_4px_0_0_#093FB4] ${
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.3, ease: EASE }}
+            className={`fixed right-6 top-20 z-[70] flex max-w-sm items-start gap-3 border p-4 ${
               status.type === 'success'
                 ? 'border-primary bg-cream text-primary'
                 : 'border-red-500 bg-cream text-red-700'
             }`}
           >
             <span
-              className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center text-cream ${
+              className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center text-cream ${
                 status.type === 'success' ? 'bg-primary' : 'bg-red-600'
               }`}
             >
               {status.type === 'success' ? (
-                <Icon name="check" className="h-4 w-4" />
+                <Icon name="check" className="h-3.5 w-3.5" />
               ) : (
-                <span className="text-lg font-bold leading-none">!</span>
+                <span className="text-xs font-bold leading-none">!</span>
               )}
             </span>
-            <p className="text-sm font-medium leading-relaxed">{status.message}</p>
+            <p className="text-sm leading-relaxed">{status.message}</p>
             <button
               type="button"
               onClick={() => setStatus({ type: '', message: '' })}
-              className="ml-auto opacity-60 transition-opacity hover:opacity-100"
+              className="ml-auto opacity-55 transition-opacity hover:opacity-100"
               aria-label="Tutup notifikasi"
             >
-              <Icon name="close" className="h-5 w-5" />
+              <Icon name="close" className="h-4 w-4" />
             </button>
           </motion.div>
         )}

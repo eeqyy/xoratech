@@ -25,7 +25,7 @@ export default function HorizontalScroll({
     const ro = new ResizeObserver(update)
     if (trackRef.current) ro.observe(trackRef.current)
     if (ref.current) ro.observe(ref.current)
-    window.addEventListener('resize', update)
+    window.addEventListener('resize', update, { passive: true })
     return () => {
       ro.disconnect()
       window.removeEventListener('resize', update)
@@ -33,7 +33,7 @@ export default function HorizontalScroll({
   }, [reduce, children])
 
   const rawX = useTransform(scrollYProgress, [0, 1], (v) => (reduce ? 0 : -v * max))
-  const x = useSpring(rawX, { stiffness: 90, damping: 30, mass: 0.6 })
+  const x = useSpring(rawX, { stiffness: 80, damping: 28, mass: 0.65 })
 
   const panels = Children.toArray(children).map((child, i) => (
     <div key={i} className="flex-none">
@@ -43,19 +43,21 @@ export default function HorizontalScroll({
 
   if (reduce) {
     return (
-      <section ref={ref} className={`overflow-x-auto bg-cream ${className}`}>
-        <div className="flex items-stretch gap-8 px-[8vw] py-24 sm:gap-10">{panels}</div>
+      <section ref={ref} data-nav-theme="light" className={`overflow-x-auto bg-cream ${className}`}>
+        <div className="flex items-stretch gap-10 px-[clamp(1.25rem,3.2vw,3.5rem)] py-24 sm:gap-12">
+          {panels}
+        </div>
       </section>
     )
   }
 
   return (
-    <section ref={ref} className={`relative ${className}`} style={{ height: scrollHeight }}>
+    <section ref={ref} data-nav-theme="light" className={`relative ${className}`} style={{ height: scrollHeight }}>
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
         <motion.div
           ref={trackRef}
           style={{ x, willChange: 'transform', backfaceVisibility: 'hidden' }}
-          className={`flex items-stretch gap-8 px-[8vw] will-change-transform sm:gap-10 ${trackClassName}`}
+          className={`flex items-stretch gap-10 px-[clamp(1.25rem,3.2vw,3.5rem)] will-change-transform sm:gap-14 ${trackClassName}`}
         >
           {panels}
         </motion.div>

@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { EASE } from './Reveal'
+import { EASE } from './constants'
 
 const MOTION_TAGS = {
   h1: motion.h1,

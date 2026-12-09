@@ -5,24 +5,24 @@ mobile/web, dan solusi IT — dengan gaya desain *minimalism + pixelated*.
 
 ## Tech Stack
 
-- **React + Vite**
+- **React 19 + Vite 8** (dengan route code-splitting via `React.lazy`)
 - **Tailwind CSS v4**
 - **React Router v7**
-- **Supabase** (PostgreSQL) untuk form pesan & login admin
-- **Animasi scroll-driven** (Framer Motion `useScroll`/`useTransform` + GSAP): `ScrollReveal`, `ScrollHeading`, `MaskedTextPressure`, horizontal scroll, parallax
+- **Supabase** (PostgreSQL + Auth + RLS berbasis `admin_users`) untuk form pesan & dashboard admin
+- **Animasi scroll-driven** (Framer Motion + Lenis): `ScrollReveal`, `ScrollHeading`, `ScrubHeading`, `MaskedTextPressure`, horizontal scroll, parallax
 
 ## Struktur Halaman
 
 | Rute | Halaman |
 |------|---------|
 | `/` | Beranda (hero, layanan, keunggulan, portofolio, proses, statistik, testimoni, CTA) |
-| `/layanan` | Indeks semua layanan (3 kategori, 18 sub-layanan) |
-| `/layanan/:kategori` | Landing per kategori (website/aplikasi/software) |
-| `/layanan/:kategori/:slug` | Detail layanan + FAQ |
-| `/portofolio` | Grid portofolio dengan filter |
+| `/layanan` | Indeks semua layanan (3 kategori, 25 sub-layanan) |
+| `/layanan/:kategori` | Landing per kategori (`website` / `application` / `software`) |
+| `/layanan/:kategori/:slug` | Detail layanan, estimasi harga & waktu, serta FAQ |
+| `/portofolio` | Grid portofolio dengan filter & modal studi kasus |
 | `/tentang` | Profil, visi & misi |
 | `/kontak` | Form pesan proyek → Supabase |
-| `/admin` | Login admin & list pesan masuk |
+| `/admin` | Login admin & manajemen pesan masuk (akses langsung via URL) |
 
 ## Setup Lokal
 
@@ -38,17 +38,20 @@ npm run dev
 2. Buka **SQL Editor** dan jalankan isi `supabase/migrations/001_messages.sql`
 3. Salin `Project URL` & `anon public key` → isi ke `.env`
 
-### 2. Aktifkan form kontak & admin
+### 2. Aktifkan Form Kontak & Admin (Aman)
 
-- **Form kontak**: otomatis aktif setelah `.env` terisi (tabel `messages`).
+- **Form kontak**: otomatis aktif setelah `.env` terisi (tabel `messages` mengizinkan `INSERT` publik dengan status default `new`).
 - **Login admin**:
-  - Buat user di **Authentication → Users → Add user** (email/password).
-  - Karena tabel `messages` memakai RLS `to authenticated`, user login tersebut otomatis bisa
-    melihat & mengubah status pesan.
-- **Halaman admin**: `/admin` untuk login dan melihat daftar pesan.
+  1. Nonaktifkan **Allow new users to sign up** di **Authentication → Providers → Email**.
+  2. Buat user admin di **Authentication → Users → Add user** (email/password).
+  3. Daftarkan user tersebut ke allowlist `public.admin_users` melalui SQL Editor:
+     ```sql
+     insert into public.admin_users (user_id)
+     select id from auth.users where email = 'admin@xora.id';
+     ```
+- **Halaman admin**: buka `/admin` secara langsung untuk login dan mengelola daftar pesan.
 
-> Catatan: data portofolio/layanan/testimoni diisi via file `src/data/*.js` (mudah diedit),
-> bukan dari database.
+> Catatan: data kontak/sosmed terpusat di `src/data/site.js`, sementara data portofolio/layanan/testimoni berada di `src/data/*.js`.
 
 ## Perintah
 
@@ -63,9 +66,9 @@ npm run lint     # oxlint
 
 | Token | Nilai | Penggunaan |
 |-------|-------|-----------|
-| `primary` | `#093FB4` | Aksen, tombol, border |
-| `cream` | `#FFFCFB` | Background utama |
-| `primary-deep` | `#020F2C` | Section gelap |
-| `pixel` | `#3DF0C4` | Highlight pada background gelap |
+| `primary` | `#093FB4` | Aksen utama, tombol, border |
+| `cream` | `#FFFCFB` | Background terang |
+| `primary-deep` | `#020F2C` | Section / panel gelap |
+| `pixel` | `#3DF0C4` | Highlight aksen pada background gelap |
 
 Semua token warna bisa diubah di `src/index.css` (blok `@theme`).

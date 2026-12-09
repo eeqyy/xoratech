@@ -1,44 +1,41 @@
-import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Hero from '../components/motion/Hero'
 import RevealHeading from '../components/motion/RevealHeading'
-import ScrollHeading from '../components/motion/ScrollHeading'
-import ScrubHeading from '../components/motion/ScrubHeading'
-import ScrollReveal from '../components/motion/ScrollReveal'
 import { Reveal } from '../components/motion/Reveal'
-import CountUp from '../components/motion/CountUp'
-import TiltCard from '../components/motion/TiltCard'
-import Parallax from '../components/motion/Parallax'
-import HorizontalScroll from '../components/motion/HorizontalScroll'
-import { SectionKicker, ArrowLink, Marquee } from '../components/ui/Button.jsx'
-import Magnetic from '../components/ui/Magnetic'
+import { SectionKicker, ArrowLink, Marquee, PixelTag } from '../components/ui/Button.jsx'
 import PixelArrow from '../components/ui/PixelArrow'
-import PixelWipe from '../components/ui/PixelWipe'
-import RippleDistortion from '../components/ui/RippleDistortion'
-import LineDraw from '../components/ui/LineDraw'
-import Spotlight from '../components/ui/Spotlight'
-import CardSpotlight from '../components/ui/CardSpotlight'
-import TestimonialCarousel from '../components/ui/TestimonialCarousel'
-import logoWhiteUrl from '../assets/logo-crop-white.png'
+import EditorialPhoto from '../components/ui/EditorialPhoto'
+import PortfolioVisual from '../components/ui/PortfolioVisual'
 import { services } from '../data/services'
 import { portfolio } from '../data/portfolio'
-import { testimonials, stats, processSteps, marqueeTags } from '../data/content'
+import { testimonials, processSteps, marqueeTags } from '../data/content'
+import { storyChapters } from '../data/story'
+import { site, getWhatsAppUrl } from '../data/site'
+
+const stepDeliverables = [
+  'Dokumen brief, arsitektur & estimasi transparan',
+  'Wireframe interaktif & desain visual sesuai brand',
+  'Implementasi kode bersih, responsif & uji QA',
+  'Deploy produksi, pelatihan admin & garansi',
+]
 
 export default function HomePage() {
-  const heroRef = useRef(null)
-  const categoriesRef = useRef(null)
-
   return (
     <div>
-      <Hero sectionRef={heroRef} />
-      <PixelWipe start={heroRef} end={categoriesRef} from="#093FB4" to="#FFFCFB" />
+      <title>Xora — Website &amp; Aplikasi Development</title>
+      <meta
+        name="description"
+        content="Xora — penyedia jasa pengembangan website, aplikasi mobile/web, dan solusi IT untuk bisnis, instansi, sekolah, hingga pemerintah."
+      />
+      <Hero />
       <ServicesMarquee />
-      <CategoriesSection sectionRef={categoriesRef} />
-      <WhySection />
-      <PortfolioPreview />
-      <ProcessSection />
-      <StatsSection />
-      <TestimonialsSection />
+      <OriginChapter />
+      <PhilosophyChapter />
+      <ManifestoInterlude />
+      <ServicesChapter />
+      <ProcessChapter />
+      <PortfolioChapter />
+      <TestimonialsChapter />
       <CTASection />
     </div>
   )
@@ -46,72 +43,66 @@ export default function HomePage() {
 
 function ServicesMarquee() {
   return (
-    <div data-nav-theme="light" className="marquee-paused marquee-fade border-y-2 border-primary/10 bg-cream py-5">
+    <div data-nav-theme="light" className="marquee-paused marquee-fade border-b border-primary/12 bg-cream py-4">
       <Marquee items={marqueeTags} />
     </div>
   )
 }
 
-const CategoriesSection = ({ sectionRef }) => {
-  return (
-    <section ref={sectionRef} data-nav-theme="light" className="relative isolate overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-0">
-        <RippleDistortion>
-          <video
-            className="h-full w-full object-cover"
-            src="/videos/header.mp4"
-            poster="/videos/header-poster.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-          />
-          <div className="absolute inset-0" style={{ background: 'rgba(9, 63, 180, 0.35)' }} />
-        </RippleDistortion>
-      </div>
-      <div className="relative z-10 py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <div>
-                <SectionKicker dark>Layanan Kami</SectionKicker>
-                <ScrollHeading lines={['Digital untuk semua', 'kebutuhan Anda']} className="text-4xl font-bold tracking-tight text-cream sm:text-5xl" />
-              </div>
-              <ArrowLink to="/layanan" dark>Semua layanan</ArrowLink>
-            </div>
-            <div aria-hidden="true" className="mb-14 flex items-center gap-4">
-              <span className="h-1.5 flex-1 bg-primary shadow-[4px_4px_0_0_rgba(9,63,180,0.25)]" />
-              <span className="h-3 w-3 shrink-0 bg-primary" />
-              <span className="h-1.5 flex-1 bg-primary shadow-[4px_4px_0_0_rgba(9,63,180,0.25)]" />
-            </div>
-          </ScrollReveal>
+/* BAB 01: Teks di Kiri — Foto Editorial di Kanan */
+function OriginChapter() {
+  const { origin } = storyChapters
 
-          <div className="grid gap-8 md:grid-cols-3">
-            {Object.values(services).map((full) => (
-              <TiltCard key={full.slug} intensity={7} className="h-full">
-                <CardSpotlight className="h-full">
-                  <Link
-                    to={`/layanan/${full.slug}`}
-                    data-cursor="Lihat"
-                    className="group relative flex h-full flex-col border-2 border-primary/25 bg-cream p-8 shadow-[4px_4px_0_0_#093FB4] transition-colors duration-200 hover:border-primary/50"
-                  >
-                    <div className="mb-8 flex items-start justify-between">
-                      <span className="grid h-14 w-14 place-items-center border-2 border-primary/25 bg-primary font-pixel text-2xl text-cream">
-                        {full.title[0]}
-                      </span>
-                      <PixelArrow className="h-5 w-5 text-primary transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                    </div>
-                    <h3 className="text-2xl font-bold">{full.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-primary/60">{full.description}</p>
-                    <div className="mt-6 flex items-center gap-3 font-sans text-sm font-semibold uppercase tracking-wide text-primary">
-                      <span>{full.services.length} Layanan</span>
-                      <span className="h-2 w-2 bg-primary opacity-30" />
-                      <span>Lihat Detail</span>
-                    </div>
-                  </Link>
-                </CardSpotlight>
-              </TiltCard>
-            ))}
+  return (
+    <section data-nav-theme="light" className="bg-cream py-24 sm:py-32">
+      <div className="editorial-wrap">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          {/* Kolom Kiri: Cerita Latar Belakang Xora */}
+          <div className="lg:col-span-6">
+            <SectionKicker index={`BAB ${origin.index}`}>{origin.kicker}</SectionKicker>
+            <RevealHeading
+              lines={origin.titleLines}
+              className="text-3xl font-medium leading-[1.04] tracking-[-0.03em] text-primary sm:text-5xl"
+            />
+            <Reveal delay={0.08}>
+              <p className="mt-7 text-lg leading-relaxed text-primary sm:text-xl">
+                {origin.lead}
+              </p>
+            </Reveal>
+            <Reveal delay={0.14}>
+              <div className="mt-6 space-y-4 text-sm leading-relaxed text-primary/70 sm:text-base">
+                {origin.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </Reveal>
+
+            <div className="mt-10 grid grid-cols-3 gap-4 border-y border-primary/12 py-5">
+              {origin.highlights.map((h) => (
+                <div key={h.label}>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary/50">
+                    {h.label}
+                  </p>
+                  <p className="mt-1.5 text-base font-medium text-primary sm:text-lg">{h.value}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8">
+              <ArrowLink to="/tentang">Baca cerita lengkap Xora</ArrowLink>
+            </div>
+          </div>
+
+          {/* Kolom Kanan: Foto Editorial Parallax */}
+          <div className="lg:col-span-6">
+            <EditorialPhoto
+              src={origin.photo.image}
+              figure={origin.photo.figure}
+              aspect={origin.photo.aspect}
+              tone={origin.photo.tone}
+              photoHint={origin.photo.photoHint}
+              caption={origin.photo.caption}
+            />
           </div>
         </div>
       </div>
@@ -119,245 +110,497 @@ const CategoriesSection = ({ sectionRef }) => {
   )
 }
 
-function WhySection() {
+/* BAB 02: Foto Editorial di Kiri — Teks & Filosofi di Kanan */
+function PhilosophyChapter() {
+  const { philosophy } = storyChapters
+
   return (
-    <section data-nav-theme="dark" className="relative isolate overflow-hidden bg-primary py-28 text-cream">
-      <Spotlight>
-        <Parallax
-          speed={0.22}
-          className="pointer-events-none absolute -right-16 top-1/2 z-0 hidden -translate-y-1/2 lg:block"
-        >
-          <img
-            src={logoWhiteUrl}
-            alt=""
-            aria-hidden="true"
-            className="h-auto w-[40vw] max-w-[520px] opacity-[0.05]"
-            style={{ imageRendering: 'pixelated' }}
-          />
-        </Parallax>
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
-          <div>
-            <SectionKicker dark>Kenapa Xora</SectionKicker>
-            <ScrollHeading
-              lines={['Bukan sekadar', 'bikin kode']}
-              className="text-4xl font-bold tracking-tight text-cream sm:text-5xl"
+    <section data-nav-theme="dark" className="bg-primary py-24 text-cream sm:py-32">
+      <div className="editorial-wrap">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          {/* Kolom Kiri: Foto Editorial Parallax */}
+          <div className="order-2 lg:order-1 lg:col-span-5">
+            <EditorialPhoto
+              src={philosophy.photo.image}
+              figure={philosophy.photo.figure}
+              aspect={philosophy.photo.aspect}
+              tone={philosophy.photo.tone}
+              photoHint={philosophy.photo.photoHint}
+              caption={philosophy.photo.caption}
+              dark
             />
-            <p className="mt-6 max-w-lg text-lg font-light leading-relaxed text-cream/70">
-              Kepercayaan, kecepatan, dan kualitas adalah tiga hal yang selalu kami pegang dalam
-              setiap proyek yang kami kerjakan.
+          </div>
+
+          {/* Kolom Kanan: Narasi & 3 Prinsip Kerja */}
+          <div className="order-1 lg:order-2 lg:col-span-7">
+            <SectionKicker index={`BAB ${philosophy.index}`} dark>
+              {philosophy.kicker}
+            </SectionKicker>
+            <RevealHeading
+              lines={philosophy.titleLines}
+              className="text-3xl font-medium leading-[1.04] tracking-[-0.03em] text-cream sm:text-5xl"
+            />
+            <Reveal delay={0.08}>
+              <p className="mt-6 text-lg leading-relaxed text-cream/90 sm:text-xl">
+                {philosophy.lead}
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-cream/70 sm:text-base">
+                {philosophy.paragraphs[0]}
+              </p>
+            </Reveal>
+
+            <div className="mt-10 divide-y divide-cream/15 border-y border-cream/15">
+              {philosophy.principles.map((item) => (
+                <div
+                  key={item.num}
+                  className="grid gap-2 py-6 transition-colors duration-300 hover:bg-cream/[0.03] sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                >
+                  <span className="font-mono text-xs tracking-[0.18em] text-pixel sm:col-span-2">
+                    {item.num}
+                  </span>
+                  <div className="sm:col-span-10">
+                    <h3 className="text-lg font-medium tracking-[-0.02em] text-cream sm:text-xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-cream/70">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* INTERLUDE VISUAL LEBAR: Jeda Sinematik ala Editorial SUKI */
+function ManifestoInterlude() {
+  const { interlude } = storyChapters
+
+  return (
+    <section data-nav-theme="light" className="border-b border-primary/12 bg-cream py-20 sm:py-28">
+      <div className="editorial-wrap">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-3">
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-primary/55">
+              <span className="h-1.5 w-1.5 bg-primary" />
+              {interlude.meta}
             </p>
           </div>
-          <div className="space-y-4">
-            {[
-              ['No.1', 'Keahlian Tim', 'Ekspert di berbagai stack teknologi terkini.'],
-              ['No.2', 'Proses Transparan', 'Selalu update progress dari awal sampai launch.'],
-              ['No.3', 'Dukungan 24/7', 'Konsultasi dan support sesudah proyek selesai.'],
-            ].map(([num, title, desc]) => (
-              <div
-                key={num}
-                className="group flex gap-5 border-2 border-cream/15 bg-cream/5 p-5 transition-colors hover:border-cream/60"
-              >
-                <span className="font-pixel text-3xl text-cream">{num}</span>
-                <div>
-                  <h3 className="text-lg font-bold">{title}</h3>
-                  <p className="mt-1 text-sm text-cream/60">{desc}</p>
-                </div>
-              </div>
-            ))}
+          <div className="lg:col-span-9">
+            <Reveal>
+              <blockquote className="text-2xl font-medium leading-[1.2] tracking-[-0.025em] text-primary sm:text-4xl">
+                {interlude.quote}
+              </blockquote>
+            </Reveal>
           </div>
         </div>
+
+        <div className="mt-12 sm:mt-14">
+          <EditorialPhoto
+            src={interlude.image}
+            figure={interlude.figure}
+            aspect={interlude.aspect}
+            tone={interlude.tone}
+            photoHint={interlude.photoHint}
+            caption={interlude.caption}
+            parallaxOffset={44}
+          />
+        </div>
       </div>
-      </Spotlight>
     </section>
   )
 }
 
-function PortfolioPreview() {
-  return (
-    <HorizontalScroll className="bg-cream" scrollHeight="360vh">
-      <div className="flex h-[64vh] w-[82vw] flex-col justify-center lg:w-[48vw]">
-        <div className="mb-5 flex items-center gap-3 font-sans text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-          <span className="h-2 w-2 bg-primary/40" />
-          Portofolio
-        </div>
-        <RevealHeading
-          lines={['Karya yang sudah', 'kami kerjakan']}
-          className="text-4xl font-bold tracking-tight sm:text-6xl"
-        />
-        <Reveal delay={0.15}>
-          <p className="mt-6 max-w-md text-lg font-light leading-relaxed text-primary/60">
-            Gulir terus — galeri bergerak mengikuti scroll Anda, satu proyek demi satu proyek.
-          </p>
-        </Reveal>
-        <Reveal delay={0.25}>
-          <div className="mt-8 flex items-center gap-4">
-            <ArrowLink to="/portofolio">Selengkapnya</ArrowLink>
-              <span className="flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-wide text-primary/60">
-              <PixelArrow direction="r" className="h-4 w-4 animate-scroll-hint" />
-              Scroll
-            </span>
-          </div>
-        </Reveal>
-      </div>
+/* BAB 03: Sticky Narasi + Foto di Kiri — Katalog Layanan Mengalir di Kanan */
+function ServicesChapter() {
+  const { servicesStory } = storyChapters
+  const categoryList = Object.values(services)
 
-      {portfolio.slice(0, 6).map((item, i) => (
-        <TiltCard key={item.id} intensity={5} className="h-full">
-          <CardSpotlight color="255, 252, 251" opacity={0.08} radius={360} className="h-full">
-            <Link
-              to="/portofolio"
-              data-cursor="Buka"
-              className="group relative block h-[64vh] w-[80vw] overflow-hidden border-2 border-primary/20 shadow-[4px_4px_0_0_#093FB4] transition-shadow duration-200 hover:-translate-y-1 md:w-[54vw] lg:w-[42vw]"
-            >
-              <div className="absolute inset-0" style={{ backgroundColor: item.color }}>
-                <div className="absolute inset-0 opacity-20 transition-transform duration-500 group-hover:scale-110" style={{ backgroundImage: 'radial-gradient(#FFFCFB 1px, transparent 1px)', backgroundSize: '14px 14px', imageRendering: 'pixelated' }} />
-                <span className="absolute left-6 top-6 font-pixel text-6xl text-cream/90">{String(i + 1).padStart(2, '0')}</span>
-                <span className="absolute right-6 top-6 font-pixel text-2xl text-cream/60">{item.year}</span>
-                <img
-                  src={logoWhiteUrl}
-                  alt=""
-                  aria-hidden="true"
-                  className="absolute -bottom-12 -right-12 h-56 w-auto opacity-10 transition-transform duration-500 group-hover:rotate-6"
-                  style={{ imageRendering: 'pixelated' }}
-                />
-                <span className="absolute left-6 top-24 font-pixel text-3xl uppercase tracking-widest text-cream/70">
-                  {item.categoryLabel}
-                </span>
-              </div>
-              <div className="absolute inset-x-0 bottom-0 border-t-2 border-cream/20 bg-primary/85 p-6 backdrop-blur-sm">
-                <h3 className="text-2xl font-bold text-cream">{item.title}</h3>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {item.tags.slice(0, 4).map((tag) => (
-                    <span key={tag} className="border border-cream/25 px-2 py-0.5 font-pixel text-sm uppercase tracking-wide text-cream/80">
-                      {tag}
-                    </span>
+  return (
+    <section data-nav-theme="light" className="bg-cream py-24 sm:py-32">
+      <div className="editorial-wrap">
+        <div className="grid gap-14 lg:grid-cols-12 lg:items-start">
+          {/* Kolom Kiri Sticky: menjaga ritme scroll terasa panjang & tenang */}
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <SectionKicker index={`BAB ${servicesStory.index}`}>
+              {servicesStory.kicker}
+            </SectionKicker>
+            <RevealHeading
+              lines={servicesStory.titleLines}
+              className="text-3xl font-medium leading-[1.04] tracking-[-0.03em] text-primary sm:text-5xl"
+            />
+            <p className="mt-5 text-sm leading-relaxed text-primary/70 sm:text-base">
+              {servicesStory.description}
+            </p>
+            <div className="mt-7">
+              <ArrowLink to="/layanan">Jelajahi semua 25 layanan</ArrowLink>
+            </div>
+
+            <div className="mt-10">
+              <EditorialPhoto
+                src={servicesStory.photo.image}
+                figure={servicesStory.photo.figure}
+                aspect={servicesStory.photo.aspect}
+                tone={servicesStory.photo.tone}
+                photoHint={servicesStory.photo.photoHint}
+                caption={servicesStory.photo.caption}
+                parallaxOffset={24}
+              />
+            </div>
+          </div>
+
+          {/* Kolom Kanan: 3 Kategori Layanan + Sub-layanan lengkap mengalir saat scroll */}
+          <div className="divide-y divide-primary/15 border-y border-primary/15 lg:col-span-7">
+            {categoryList.map((cat, idx) => (
+              <div key={cat.slug} className="py-10 first:pt-0 lg:first:pt-2">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary/50">
+                    0{idx + 1} · {cat.kicker}
+                  </span>
+                  <span className="font-mono text-[11px] text-primary/55">
+                    {cat.services.length} sub-layanan
+                  </span>
+                </div>
+
+                <Link to={`/layanan/${cat.slug}`} className="group mt-4 flex items-center justify-between gap-4">
+                  <h3 className="text-2xl font-medium tracking-[-0.025em] text-primary sm:text-3xl">
+                    {cat.title}
+                  </h3>
+                  <PixelArrow className="h-4 w-4 shrink-0 text-primary/45 transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary" />
+                </Link>
+
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-primary/65 sm:text-base">
+                  {cat.description}
+                </p>
+
+                <ul className="mt-6 grid divide-y divide-primary/10 border-t border-primary/10 sm:grid-cols-2 sm:gap-x-8">
+                  {cat.services.slice(0, 6).map((sub) => (
+                    <li key={sub.slug}>
+                      <Link
+                        to={`/layanan/${cat.slug}/${sub.slug}`}
+                        className="group flex items-center justify-between py-3 text-sm text-primary/80 transition-colors hover:text-primary"
+                      >
+                        <span>{sub.title}</span>
+                        <span className="font-mono text-[11px] text-primary/45 group-hover:text-primary">
+                          {sub.startingPrice}
+                        </span>
+                      </Link>
+                    </li>
                   ))}
+                </ul>
+
+                <div className="mt-6">
+                  <Link
+                    to={`/layanan/${cat.slug}`}
+                    className="suki-link font-mono text-[11px] uppercase tracking-[0.14em] text-primary"
+                  >
+                    Lihat semua {cat.title} →
+                  </Link>
                 </div>
-              </div>
-            </Link>
-          </CardSpotlight>
-        </TiltCard>
-      ))}
-    </HorizontalScroll>
-  )
-}
-
-function ProcessSection() {
-  return (
-    <section data-nav-theme="dark" className="relative isolate overflow-hidden bg-primary py-28 text-cream">
-      <Spotlight>
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-14">
-            <SectionKicker dark>Proses Kerja</SectionKicker>
-            <ScrubHeading lines={['Empat langkah menuju', 'selesai']} className="text-4xl font-bold tracking-tight sm:text-5xl" />
-          </div>
-
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {processSteps.map((step) => (
-              <div
-                key={step.step}
-                data-cursor="Langkah"
-                className="group relative border-2 border-cream/15 bg-cream/5 p-6 transition-colors hover:border-cream/60 hover:bg-cream/[0.07]"
-              >
-                <span className="font-pixel text-5xl text-cream">{step.step}</span>
-                <h3 className="mt-4 text-xl font-bold">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-cream/60">{step.description}</p>
-                <span className="pointer-events-none absolute bottom-0 left-0 h-0.5 w-0 bg-cream transition-all duration-500 group-hover:w-full" />
               </div>
             ))}
           </div>
         </div>
-      </Spotlight>
-    </section>
-  )
-}
-
-function StatsSection() {
-  return (
-    <section className="border-y border-primary/10 bg-cream">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px py-24 sm:grid-cols-4">
-        {stats.map((stat) => (
-          <StatItem key={stat.label} {...stat} />
-        ))}
       </div>
     </section>
   )
 }
 
-function StatItem({ value, suffix, label }) {
-  return (
-    <div className="px-6 py-4 text-center">
-      <div className="text-5xl font-bold tracking-tight text-primary sm:text-6xl">
-        <CountUp value={value} suffix="" />
-        <span className="text-primary/40">{suffix}</span>
-      </div>
-      <p className="mt-2 font-sans text-xs font-semibold uppercase tracking-wide text-primary/60">{label}</p>
-    </div>
-  )
-}
+/* BAB 04: Alur 4 Tahap di Kiri — Foto Sticky Editorial di Kanan */
+function ProcessChapter() {
+  const { processStory } = storyChapters
 
-function TestimonialsSection() {
   return (
-    <section className="border-t border-primary/10 bg-cream py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <ScrollReveal>
-          <div className="mb-14">
-            <SectionKicker>Testimoni</SectionKicker>
-            <ScrollHeading lines={['Kata mereka', 'tentang Xora']} className="text-4xl font-bold tracking-tight sm:text-5xl" />
+    <section data-nav-theme="dark" className="bg-primary py-24 text-cream sm:py-32">
+      <div className="editorial-wrap">
+        <div className="grid gap-14 lg:grid-cols-12 lg:items-start">
+          {/* Kolom Kiri: Cerita Proses 4 Babak */}
+          <div className="lg:col-span-7">
+            <SectionKicker index={`BAB ${processStory.index}`} dark>
+              {processStory.kicker}
+            </SectionKicker>
+            <RevealHeading
+              lines={processStory.titleLines}
+              className="text-3xl font-medium leading-[1.04] tracking-[-0.03em] text-cream sm:text-5xl"
+            />
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-cream/75 sm:text-base">
+              {processStory.description}
+            </p>
+
+            <div className="mt-12 divide-y divide-cream/15 border-y border-cream/15">
+              {processSteps.map((step, idx) => (
+                <div
+                  key={step.step}
+                  className="grid gap-4 py-8 sm:grid-cols-12 sm:items-start sm:gap-6"
+                >
+                  <div className="flex items-center gap-2.5 font-mono text-xs tracking-[0.18em] text-pixel sm:col-span-3">
+                    <span className="h-1.5 w-1.5 bg-pixel" />
+                    TAHAP {step.step}
+                  </div>
+                  <div className="sm:col-span-9">
+                    <h3 className="text-xl font-medium tracking-[-0.02em] text-cream sm:text-2xl">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-cream/75 sm:text-base">
+                      {step.description}
+                    </p>
+                    <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.12em] text-cream/55">
+                      Output — {stepDeliverables[idx]}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-        </ScrollReveal>
 
-        <TestimonialCarousel items={testimonials} />
+          {/* Kolom Kanan Sticky: Foto Editorial */}
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <EditorialPhoto
+              src={processStory.photo.image}
+              figure={processStory.photo.figure}
+              aspect={processStory.photo.aspect}
+              tone={processStory.photo.tone}
+              photoHint={processStory.photo.photoHint}
+              caption={processStory.photo.caption}
+              dark
+              parallaxOffset={28}
+            />
+          </div>
+        </div>
       </div>
     </section>
   )
 }
 
+/* BAB 05: Karya Pilihan Bergantian Kiri–Kanan (Editorial Case Study Storytelling) */
+function PortfolioChapter() {
+  const featured = portfolio.slice(0, 4)
+
+  return (
+    <section data-nav-theme="light" className="bg-cream py-24 sm:py-32">
+      <div className="editorial-wrap">
+        <div className="grid gap-6 border-b border-primary/12 pb-12 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <SectionKicker index="BAB 05">Karya Pilihan</SectionKicker>
+            <RevealHeading
+              lines={['Setiap proyek membawa', 'cerita dan dampaknya']}
+              className="text-3xl font-medium leading-[1.04] tracking-[-0.03em] text-primary sm:text-5xl"
+            />
+          </div>
+          <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end lg:text-right">
+            <p className="max-w-md text-sm leading-relaxed text-primary/70 sm:text-base">
+              Beberapa proyek yang telah kami bantu dari tahap masalah awal hingga memberi hasil
+              nyata di lapangan.
+            </p>
+            <ArrowLink to="/portofolio">Semua {portfolio.length} studi kasus</ArrowLink>
+          </div>
+        </div>
+
+        {/* Baris bergantian: Visual Kiri / Cerita Kanan -> Cerita Kiri / Visual Kanan */}
+        <div className="divide-y divide-primary/12">
+          {featured.map((item, idx) => {
+            const reversed = idx % 2 === 1
+            return (
+              <article
+                key={item.id}
+                className="group grid gap-10 py-16 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-20"
+              >
+                <div className={`${reversed ? 'lg:order-2' : 'lg:order-1'} lg:col-span-7`}>
+                  <Link
+                    to={`/portofolio?project=${item.id}`}
+                    className="block overflow-hidden border border-primary/15"
+                  >
+                    <div className="aspect-[16/10] w-full">
+                      <PortfolioVisual item={item} />
+                    </div>
+                  </Link>
+                  <div className="mt-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-primary/50">
+                    <span>{item.client}</span>
+                    <span>CASE 0{idx + 1} · {item.year}</span>
+                  </div>
+                </div>
+
+                <div className={`${reversed ? 'lg:order-1' : 'lg:order-2'} lg:col-span-5`}>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary/55">
+                    0{idx + 1} · {item.categoryLabel}
+                  </p>
+                  <h3 className="mt-3 text-3xl font-medium tracking-[-0.03em] text-primary sm:text-4xl">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 inline-block border border-primary/20 px-2.5 py-1 font-mono text-[11px] text-primary">
+                    {item.impact}
+                  </p>
+                  <p className="mt-5 text-sm leading-relaxed text-primary/75 sm:text-base">
+                    {item.description}
+                  </p>
+                  <div className="mt-5 border-t border-primary/10 pt-4 text-xs leading-relaxed text-primary/65">
+                    <span className="font-mono uppercase tracking-[0.14em] text-primary/50">
+                      Solusi:{' '}
+                    </span>
+                    {item.solution}
+                  </div>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {item.tags.map((tag) => (
+                      <PixelTag key={tag}>{tag}</PixelTag>
+                    ))}
+                  </div>
+                  <div className="mt-7">
+                    <ArrowLink to={`/portofolio?project=${item.id}`}>
+                      Buka studi kasus
+                    </ArrowLink>
+                  </div>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* BAB 06: Suara Klien + Foto Budaya Kerja */
+function TestimonialsChapter() {
+  const { culturePhoto } = storyChapters
+
+  return (
+    <section data-nav-theme="light" className="border-t border-primary/12 bg-cream py-24 sm:py-32">
+      <div className="editorial-wrap">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <SectionKicker index="BAB 06">Suara Klien</SectionKicker>
+            <RevealHeading
+              lines={['Cerita mereka yang', 'tumbuh bersama Xora']}
+              className="text-3xl font-medium leading-[1.04] tracking-[-0.03em] text-primary sm:text-5xl"
+            />
+          </div>
+          <div className="lg:col-span-5 lg:text-right">
+            <p className="max-w-md text-sm leading-relaxed text-primary/70 sm:text-base lg:ml-auto">
+              Dari pemilik usaha kopi, kepala sekolah, hingga perangkat desa — kolaborasi yang
+              terbangun selalu berlanjut jangka panjang.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Kiri: 4 Testimoni 2x2 */}
+          <div className="grid border-t border-primary/12 sm:grid-cols-2 lg:col-span-7">
+            {testimonials.map((t, idx) => (
+              <figure
+                key={t.name}
+                className="flex flex-col justify-between border-b border-primary/12 py-7 sm:odd:border-r sm:odd:pr-7 sm:even:pl-7"
+              >
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary/45">
+                    0{idx + 1} · {t.role}
+                  </span>
+                  <blockquote className="mt-3.5 text-base font-normal leading-relaxed text-primary">
+                    “{t.quote}”
+                  </blockquote>
+                </div>
+                <figcaption className="mt-5 flex items-center justify-between border-t border-primary/10 pt-3.5 text-xs">
+                  <span className="font-medium text-primary">{t.name}</span>
+                  <span className="font-mono text-primary/50" aria-label="Rating 5 dari 5">
+                    ★★★★★
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          {/* Kanan: Foto Editorial Budaya Tim / Serah Terima Klien */}
+          <div className="lg:col-span-5">
+            <EditorialPhoto
+              src={culturePhoto.image}
+              figure={culturePhoto.figure}
+              aspect="portrait"
+              tone={culturePhoto.tone}
+              photoHint={culturePhoto.photoHint}
+              caption={culturePhoto.caption}
+              parallaxOffset={26}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* EPILOG: Penutup Cerita & Undangan Kolaborasi */
 function CTASection() {
   return (
-    <section data-nav-theme="dark" className="border-t border-primary bg-primary text-cream">
-      <Spotlight>
-        <div className="mx-auto max-w-7xl px-4 py-28 text-center sm:px-6 lg:px-8">
-        <ScrollReveal>
-          <SectionKicker dark className="justify-center">
-            Let&apos;s Build
-          </SectionKicker>
-          <ScrollHeading
-            lines={['Punya ide? Mari', 'wujudkan bersama Xora.']}
-            className="mx-auto max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl"
-          />
-          <p className="mx-auto mt-6 max-w-xl text-lg font-light text-cream/70">
-            Konsultasi gratis tanpa komitmen. Ceritakan kebutuhan Anda, kami susun solusinya.
-          </p>
-
-          <div className="mx-auto mt-10 max-w-md">
-            <LineDraw className="w-full" />
-          </div>
-
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Magnetic>
+    <section data-nav-theme="dark" className="bg-primary py-24 text-cream sm:py-32">
+      <div className="editorial-wrap">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <SectionKicker index="EPILOG" dark>Mulai Bab Baru</SectionKicker>
+            <RevealHeading
+              lines={['Punya ide? Mari kita', 'tulis bab berikutnya bersama.']}
+              className="text-3xl font-medium leading-[1.04] tracking-[-0.03em] text-cream sm:text-5xl"
+            />
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-cream/75 sm:text-base">
+              Konsultasi gratis tanpa komitmen. Ceritakan kebutuhan Anda, kami bantu susun
+              arsitektur, timeline, dan estimasi biayanya.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
                 to="/kontak"
-                data-cursor="Mulai"
-                className="inline-flex items-center gap-3 border-2 border-cream bg-cream px-9 py-4 font-sans text-sm font-bold uppercase tracking-wide text-primary shadow-[2px_2px_0_0_#FFFCFB] transition-colors hover:bg-cream/90"
+                className="group inline-flex items-center gap-3 border border-cream bg-cream px-7 py-3.5 text-sm font-medium text-primary transition-colors duration-300 hover:bg-cream/90"
               >
-                Mulai Proyek
-                <PixelArrow className="h-4 w-4 text-current" />
+                <span>Mulai Proyek</span>
+                <PixelArrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
-            </Magnetic>
-            <Magnetic>
               <a
-                href="mailto:halo@xora.id"
-                data-cursor="Chat"
-                className="inline-flex items-center border-2 border-cream/40 px-9 py-4 font-sans text-sm font-semibold uppercase tracking-wide text-cream transition-colors hover:bg-cream hover:text-primary"
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center border border-cream/35 px-6 py-3.5 text-sm font-medium text-cream transition-colors duration-300 hover:border-cream hover:bg-cream hover:text-primary"
               >
-                WhatsApp Kami
+                WhatsApp Kami ↗
               </a>
-            </Magnetic>
+            </div>
           </div>
-        </ScrollReveal>
+
+          <div className="border border-cream/20 bg-primary-deep/35 p-6 sm:p-8 lg:col-span-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-pixel">
+              Kontak Cepat
+            </p>
+            <dl className="mt-5 divide-y divide-cream/15 border-t border-cream/15 text-sm">
+              <div className="flex items-center justify-between gap-4 py-3.5">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-cream/60">Email</dt>
+                <dd>
+                  <a href={`mailto:${site.email}`} className="suki-link font-medium text-cream">
+                    {site.email}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-4 py-3.5">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-cream/60">WhatsApp</dt>
+                <dd>
+                  <a
+                    href={getWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="suki-link font-medium text-cream"
+                  >
+                    {site.whatsappDisplay}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-4 py-3.5">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-cream/60">Respon</dt>
+                <dd className="text-cream/85">Maksimal 1×24 jam kerja</dd>
+              </div>
+              <div className="flex items-center justify-between gap-4 py-3.5">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-cream/60">Estimasi</dt>
+                <dd className="text-pixel">Gratis tanpa komitmen</dd>
+              </div>
+            </dl>
+          </div>
         </div>
-      </Spotlight>
+      </div>
     </section>
   )
 }

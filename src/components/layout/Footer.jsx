@@ -1,118 +1,117 @@
 import { Link } from 'react-router-dom'
 import Logo from '../ui/Logo'
 import Icon from '../ui/Icon'
-import Magnetic from '../ui/Magnetic'
-import Spotlight from '../ui/Spotlight'
 import { allServices } from '../../data/services'
+import { site } from '../../data/site'
 
 const companyLinks = [
+  { to: '/layanan', label: 'Semua Layanan' },
   { to: '/tentang', label: 'Tentang Kami' },
   { to: '/portofolio', label: 'Portofolio' },
   { to: '/kontak', label: 'Kontak' },
-  { to: '/admin', label: 'Admin' },
 ]
-
-function RevealLink({ to, children }) {
-  return (
-    <Link to={to} className="group inline-block">
-      <span className="line-reveal">
-        <span>{children}</span>
-        <span>{children}</span>
-      </span>
-    </Link>
-  )
-}
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-primary text-cream">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-cream/60 to-transparent" />
-      <Spotlight>
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12">
+    <footer className="border-t border-cream/15 bg-primary text-cream">
+      <div className="editorial-wrap py-14 sm:py-16">
+        <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Logo variant="dark" />
-            <p className="mt-5 max-w-sm font-light leading-relaxed text-cream">
-              Xora adalah partner digital Anda — membangun website, aplikasi, dan infrastruktur IT
-              yang kokoh untuk bisnis, sekolah, desa, maupun pemerintahan.
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/75">
+              Partner digital untuk bisnis, sekolah, desa, hingga instansi pemerintah — membangun
+              website, aplikasi, dan infrastruktur IT yang rapi, cepat, dan tahan lama.
             </p>
-            <div className="mt-6 flex gap-3">
-              {[
-                ['instagram', 'Instagram'],
-                ['whatsapp', 'WhatsApp'],
-                ['linkedin', 'LinkedIn'],
-                ['youtube', 'YouTube'],
-              ].map(([icon, label]) => (
-                <Magnetic key={label} strength={0.32} radius={120}>
-                  <a
-                    href="#"
-                    aria-label={label}
-                    className="group inline-flex h-9 w-9 items-center justify-center border border-cream/20 text-cream transition-colors hover:border-cream hover:text-cream"
-                  >
-                    <Icon name={icon} className="h-5 w-5" />
-                  </a>
-                </Magnetic>
+            <div className="mt-6 flex items-center gap-3">
+              {site.socials.map(({ icon, label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="inline-flex h-9 w-9 items-center justify-center border border-cream/20 text-cream/80 transition-colors duration-300 hover:border-pixel hover:text-pixel"
+                >
+                  <Icon name={icon} className="h-4 w-4" />
+                </a>
               ))}
             </div>
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="font-sans text-sm font-bold uppercase tracking-wide text-cream">Layanan</h3>
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-cream/55">
+              Layanan
+            </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {allServices.map((cat) => (
-                <li key={cat.slug} className="text-cream hover:text-cream">
-                  <RevealLink to={`/layanan/${cat.slug}`}>{cat.title}</RevealLink>
+                <li key={cat.slug}>
+                  <Link
+                    to={`/layanan/${cat.slug}`}
+                    className="suki-link text-cream/85 transition-colors hover:text-cream"
+                  >
+                    {cat.title}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="font-sans text-sm font-bold uppercase tracking-wide text-cream">Perusahaan</h3>
-            <ul className="mt-4 space-y-2.5">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-cream/55">
+              Perusahaan
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
               {companyLinks.map((link) => (
-                <li key={link.to} className="text-cream">
-                  <RevealLink to={link.to}>{link.label}</RevealLink>
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="suki-link text-cream/85 transition-colors hover:text-cream"
+                  >
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="font-sans text-sm font-bold uppercase tracking-wide text-cream">Kontak</h3>
-            <ul className="mt-4 space-y-3.5 text-sm text-cream">
-              {[
-                ['mail', 'halo@xora.id', 'mailto:halo@xora.id'],
-                ['phone', '+62 812 3456 7890', 'tel:+6281234567890'],
-                ['map-pin', 'Jakarta, Indonesia', '#'],
-              ].map(([icon, label, href]) => (
-                <li key={label}>
-                  <a href={href} className="inline-flex items-center gap-2 hover:text-cream">
-                    <Icon name={icon} className="h-4 w-4" />
-                    {label}
-                  </a>
-                </li>
-              ))}
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-cream/55">
+              Kontak
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-cream/85">
+              <li>
+                <a href={`mailto:${site.email}`} className="suki-link hover:text-cream">
+                  {site.email}
+                </a>
+              </li>
+              <li>
+                <a href={`tel:+${site.whatsappNumber}`} className="suki-link hover:text-cream">
+                  {site.whatsappDisplay}
+                </a>
+              </li>
+              <li className="text-cream/65">{site.address}</li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-cream pt-6 text-sm text-cream sm:flex-row">
-          <p>© 2026 Xora. All rights reserved.</p>
-          <div className="flex items-center gap-2 font-pixel uppercase tracking-widest text-cream">
-            <span className="h-2 w-2 bg-cream" />
-            Buat dengan React &amp; Framer Motion
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-cream/15 pt-6 text-xs text-cream/60 sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-6">
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-cream/75">
+              <span className="h-1.5 w-1.5 bg-pixel" />
+              {site.tagline}
+            </span>
+            <a
+              href="https://streamlinehq.com/icons/pixel"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="suki-link text-cream/50 hover:text-cream/80"
+            >
+              Icons: Streamline Pixel (CC BY 4.0)
+            </a>
           </div>
         </div>
-        <p className="mt-4 text-center text-xs text-cream">
-          Icons by{' '}
-          <a href="https://streamlinehq.com/icons/pixel" target="_blank" rel="noreferrer" className="underline">
-            Streamline Pixel
-          </a>{' '}
-          · CC BY 4.0
-        </p>
-        </div>
-      </Spotlight>
+      </div>
     </footer>
   )
 }

@@ -1,53 +1,58 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
-import SmoothScroll from './lib/smooth'
+import SmoothScroll from './components/layout/SmoothScroll'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import ScrollToTop from './components/layout/ScrollToTop'
-import Preloader from './components/ui/Preloader'
-import GrainOverlay from './components/ui/GrainOverlay'
 import RouteTransition from './components/ui/RouteTransition'
-import PixelCursor from './components/ui/PixelCursor'
 import ScrollProgress from './components/ui/ScrollProgress'
-import ScrollAchromatism from './components/ui/ScrollAchromatism'
 import BackToTop from './components/ui/BackToTop'
-import HomePage from './pages/Home'
-import LayananPage from './pages/Layanan'
-import LayananDetailPage from './pages/LayananDetail'
-import PortofolioPage from './pages/Portofolio'
-import TentangPage from './pages/Tentang'
-import KontakPage from './pages/Kontak'
-import AdminPage from './pages/Admin'
-import NotFoundPage from './pages/NotFound'
+import { EASE } from './components/motion/constants'
+
+const HomePage = lazy(() => import('./pages/Home'))
+const LayananPage = lazy(() => import('./pages/Layanan'))
+const LayananDetailPage = lazy(() => import('./pages/LayananDetail'))
+const PortofolioPage = lazy(() => import('./pages/Portofolio'))
+const TentangPage = lazy(() => import('./pages/Tentang'))
+const KontakPage = lazy(() => import('./pages/Kontak'))
+const AdminPage = lazy(() => import('./pages/Admin'))
+const NotFoundPage = lazy(() => import('./pages/NotFound'))
+
+function PageFallback() {
+  return (
+    <div className="grid min-h-[60vh] place-items-center bg-cream text-primary">
+      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary/50">Memuat...</p>
+    </div>
+  )
+}
 
 export default function App() {
   return (
     <MotionConfig
       reducedMotion="user"
-      transition={{ ease: [0.76, 0, 0.24, 1], duration: 0.6 }}
+      transition={{ ease: EASE, duration: 0.85 }}
     >
-      <div className="min-h-screen">
-        <Preloader />
-        <GrainOverlay />
-        <ScrollAchromatism />
+      <div className="min-h-screen bg-cream text-primary">
         <SmoothScroll />
         <ScrollToTop />
         <ScrollProgress />
-        <PixelCursor />
         <Navbar />
         <RouteTransition>
           <main>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/layanan" element={<LayananPage />} />
-              <Route path="/layanan/:categorySlug" element={<LayananDetailPage />} />
-              <Route path="/layanan/:categorySlug/:serviceSlug" element={<LayananDetailPage />} />
-              <Route path="/portofolio" element={<PortofolioPage />} />
-              <Route path="/tentang" element={<TentangPage />} />
-              <Route path="/kontak" element={<KontakPage />} />
-              <Route path="/admin" element={<AdminPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
+            <Suspense fallback={<PageFallback />}>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/layanan" element={<LayananPage />} />
+                <Route path="/layanan/:categorySlug" element={<LayananDetailPage />} />
+                <Route path="/layanan/:categorySlug/:serviceSlug" element={<LayananDetailPage />} />
+                <Route path="/portofolio" element={<PortofolioPage />} />
+                <Route path="/tentang" element={<TentangPage />} />
+                <Route path="/kontak" element={<KontakPage />} />
+                <Route path="/admin" element={<AdminPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </Suspense>
           </main>
         </RouteTransition>
         <BackToTop />
