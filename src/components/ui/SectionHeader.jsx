@@ -29,15 +29,13 @@ export default function SectionHeader({
           lines={lines}
           className={
             headingClassName ||
-            `text-3xl font-medium leading-[1.06] tracking-[-0.03em] sm:text-5xl ${
-              dark ? 'text-cream' : 'text-primary'
-            }`
+            `type-title ${dark ? 'text-cream' : 'text-primary'}`
           }
         />
       )}
       {description && (
         <p
-          className={`mt-4 max-w-xl text-base leading-relaxed ${
+          className={`type-body mt-4 max-w-xl ${
             isCenter ? 'mx-auto' : ''
           } ${dark ? 'text-cream/75' : 'text-primary/65'}`}
         >
@@ -53,21 +51,21 @@ export function PageHeader({ kicker, index, titleLines, description, className =
   return (
     <section
       data-nav-theme="light"
-      className={`border-b border-primary/12 bg-cream py-14 sm:py-20 ${className}`.trim()}
+      className={`bg-cream pb-10 pt-16 sm:pb-14 sm:pt-24 ${className}`.trim()}
     >
       <div className="editorial-wrap">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <SectionKicker index={index}>{kicker}</SectionKicker>
             <RevealHeading
               as="h1"
               lines={titleLines}
-              className="text-4xl font-medium leading-[1.04] tracking-[-0.035em] text-primary sm:text-5xl lg:text-[3.75rem]"
+              className="type-display text-primary"
             />
           </div>
           {description && (
             <div className="lg:col-span-5">
-              <p className="text-base leading-relaxed text-primary/70 lg:max-w-md lg:ml-auto">
+              <p className="type-body text-primary/70 lg:ml-auto lg:max-w-md">
                 {description}
               </p>
             </div>

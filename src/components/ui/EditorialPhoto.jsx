@@ -1,5 +1,6 @@
 import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { EASE } from '../motion/constants'
 
 const ASPECTS = {
   portrait: 'aspect-[4/5]',
@@ -19,9 +20,7 @@ const RATIO_LABELS = {
   square: '1 : 1',
 }
 
-// Bingkai foto editorial dengan scroll-parallax halus ala SUKI.
-// Saat `src` diisi (mis. "/images/studio.jpg"), langsung merender foto asli.
-// Saat `src` belum diisi, menampilkan placeholder editorial berpalet Xora lengkap dengan arahan foto.
+// Bingkai foto editorial bersih (tanpa garis tepi berlebih) dengan curtain reveal + parallax halus
 export default function EditorialPhoto({
   src = null,
   alt = '',
@@ -29,13 +28,14 @@ export default function EditorialPhoto({
   caption = '',
   photoHint = 'Tempatkan foto editorial di sini',
   aspect = 'portrait',
-  tone = 'cobalt', // 'cobalt' | 'deep' | 'soft'
+  tone = 'cobalt',
   dark = false,
   parallaxOffset = 36,
   className = '',
 }) {
   const ref = useRef(null)
   const reduce = useReducedMotion()
+  const inView = useInView(ref, { once: true, margin: '-60px' })
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
@@ -46,42 +46,21 @@ export default function EditorialPhoto({
   const ratioLabel = RATIO_LABELS[aspect] || '4 : 5'
 
   const surfaceStyles = {
-    cobalt: {
-      bg: 'bg-primary',
-      border: dark ? 'border-cream/20' : 'border-primary/20',
-      text: 'text-cream',
-      muted: 'text-cream/65',
-      gridColor: '#FFFCFB',
-      glow: 'radial-gradient(circle at 78% 22%, rgba(61,240,196,0.22) 0%, transparent 55%), radial-gradient(circle at 20% 85%, rgba(2,15,44,0.55) 0%, transparent 60%)',
-      ring: 'border-cream/20',
-    },
-    deep: {
-      bg: 'bg-primary-deep',
-      border: dark ? 'border-cream/20' : 'border-primary/20',
-      text: 'text-cream',
-      muted: 'text-cream/60',
-      gridColor: '#3DF0C4',
-      glow: 'radial-gradient(circle at 22% 24%, rgba(9,63,180,0.65) 0%, transparent 58%), radial-gradient(circle at 82% 80%, rgba(61,240,196,0.18) 0%, transparent 52%)',
-      ring: 'border-cream/15',
-    },
-    soft: {
-      bg: 'bg-[#EEF2FA]',
-      border: 'border-primary/15',
-      text: 'text-primary',
-      muted: 'text-primary/60',
-      gridColor: '#093FB4',
-      glow: 'radial-gradient(circle at 80% 18%, rgba(9,63,180,0.12) 0%, transparent 55%), radial-gradient(circle at 18% 82%, rgba(61,240,196,0.18) 0%, transparent 55%)',
-      ring: 'border-primary/15',
-    },
+    cobalt: { bg: 'bg-primary', text: 'text-cream', muted: 'text-cream/65' },
+    deep: { bg: 'bg-primary-deep', text: 'text-cream', muted: 'text-cream/60' },
+    soft: { bg: 'bg-[#EEF2FA]', text: 'text-primary', muted: 'text-primary/60' },
   }
 
   const s = surfaceStyles[tone] || surfaceStyles.cobalt
 
   return (
     <figure className={`group ${className}`.trim()}>
-      <div
+      <motion.div
         ref={ref}
-        className={`relative w-full overflow-hidden border ${s.border} ${aspectCls}`}
+        initial={reduce ? false : { clipPath: 'inset(10% 0% 0% 0%)', opacity: 0.4 }}
+        animate={inView || reduce ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 } : undefined}
+        transition={{ duration: 1.05, ease: EASE }}
+        className={`relative w-full overflow-hidden ${aspectCls}`}
       >
         <motion.div
           style={reduce ? undefined : { y }}
@@ -89,80 +68,56 @@ export default function EditorialPhoto({
         >
           {src ? (
             <>
-              <img
+              <motion.img
                 src={src}
                 alt={alt || caption || photoHint}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                initial={reduce ? false : { scale: 1.09 }}
+                animate={inView || reduce ? { scale: 1 } : undefined}
+                transition={{ duration: 1.25, ease: EASE }}
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
-              {/* Sentuhan veil biru sangat halus agar seluruh foto menyatu harmonis dengan palet Xora */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-primary/[0.08] mix-blend-multiply transition-opacity duration-500 group-hover:opacity-0"
+                className="pointer-events-none absolute inset-0 bg-primary/[0.08] mix-blend-multiply transition-opacity duration-700 group-hover:opacity-0"
               />
+              <div
+                aria-hidden="true"
+                className="type-label pointer-events-none absolute bottom-[12%] right-4 translate-y-2 bg-primary-deep/80 px-2.5 py-1 text-cream opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
+              >
+                {figure} · {ratioLabel}
+              </div>
             </>
           ) : (
-            <div className={`relative flex h-full w-full flex-col justify-between p-6 sm:p-8 ${s.bg} ${s.text}`}>
-              {/* Subtle atmospheric lighting */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{ background: s.glow }}
-              />
-              {/* Fine architectural dot matrix */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-[0.14]"
-                style={{
-                  backgroundImage: `radial-gradient(${s.gridColor} 1px, transparent 1px)`,
-                  backgroundSize: '20px 20px',
-                }}
-              />
-              {/* Subtle editorial composition crosshair */}
-              <div aria-hidden="true" className="pointer-events-none absolute inset-8 flex items-center justify-center">
-                <div className={`h-full w-px opacity-20 ${tone === 'soft' ? 'bg-primary' : 'bg-cream'}`} />
-                <div className={`absolute h-px w-full opacity-20 ${tone === 'soft' ? 'bg-primary' : 'bg-cream'}`} />
-                <div className={`h-24 w-24 border sm:h-32 sm:w-32 ${s.ring}`} />
-              </div>
-
-              {/* Top camera metadata */}
-              <div className="relative z-10 flex items-center justify-between pt-[9%] font-mono text-[10px] uppercase tracking-[0.18em]">
-                <span className="inline-flex items-center gap-2">
-                  <span className={`h-1.5 w-1.5 ${tone === 'soft' ? 'bg-primary' : 'bg-pixel'}`} />
-                  {figure}
-                </span>
+            <div className={`relative flex h-full w-full flex-col justify-between p-8 ${s.bg} ${s.text}`}>
+              <div className="type-label flex items-center justify-between pt-[9%]">
+                <span>{figure}</span>
                 <span className={s.muted}>{ratioLabel}</span>
               </div>
-
-              {/* Center art-direction cue */}
-              <div className="relative z-10 mx-auto my-auto max-w-xs text-center">
-                <p className={`font-mono text-[10px] uppercase tracking-[0.2em] ${s.muted}`}>
-                  Placeholder Foto
-                </p>
-                <p className="mt-2.5 text-sm font-medium leading-relaxed sm:text-base">
-                  {photoHint}
-                </p>
+              <div className="mx-auto my-auto max-w-xs text-center">
+                <p className={`type-label ${s.muted}`}>Placeholder Foto</p>
+                <p className="type-body mt-2.5">{photoHint}</p>
               </div>
-
-              {/* Bottom corner markers */}
-              <div className={`relative z-10 flex items-center justify-between pb-[9%] font-mono text-[10px] uppercase tracking-[0.16em] ${s.muted}`}>
-                <span>XORA ARCHIVE</span>
-                <span>RAW / EDIT</span>
+              <div className={`type-label flex items-center justify-between pb-[9%] ${s.muted}`}>
+                <span>XORA</span>
+                <span>EDITORIAL</span>
               </div>
             </div>
           )}
         </motion.div>
-      </div>
+      </motion.div>
 
       {(caption || figure) && (
         <figcaption
-          className={`mt-3.5 flex items-baseline justify-between gap-4 border-t pt-2.5 font-mono text-[11px] ${
-            dark ? 'border-cream/15 text-cream/60' : 'border-primary/12 text-primary/60'
+          className={`type-label mt-4 flex items-baseline justify-between gap-4 normal-case tracking-[0.02em] transition-colors duration-300 ${
+            dark
+              ? 'text-cream/60 group-hover:text-cream/85'
+              : 'text-primary/55 group-hover:text-primary/85'
           }`}
         >
-          <span className="tracking-[0.04em]">{caption || photoHint}</span>
-          <span className="shrink-0 uppercase tracking-[0.16em] opacity-70">{figure}</span>
+          <span>{caption || photoHint}</span>
+          <span className="shrink-0 uppercase tracking-[0.14em] opacity-70">{figure}</span>
         </figcaption>
       )}
     </figure>

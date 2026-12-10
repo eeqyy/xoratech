@@ -13,16 +13,16 @@ const companyLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-cream/15 bg-primary text-cream">
-      <div className="editorial-wrap py-14 sm:py-16">
-        <div className="grid gap-10 lg:grid-cols-12">
+    <footer className="bg-primary-deep text-cream">
+      <div className="editorial-wrap py-16 sm:py-20">
+        <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Logo variant="dark" />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/75">
+            <p className="type-body mt-5 max-w-sm text-cream/70">
               Partner digital untuk bisnis, sekolah, desa, hingga instansi pemerintah — membangun
               website, aplikasi, dan infrastruktur IT yang rapi, cepat, dan tahan lama.
             </p>
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-7 flex items-center gap-3">
               {site.socials.map(({ icon, label, href }) => (
                 <a
                   key={label}
@@ -30,7 +30,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="inline-flex h-9 w-9 items-center justify-center border border-cream/20 text-cream/80 transition-colors duration-300 hover:border-pixel hover:text-pixel"
+                  className="inline-flex h-9 w-9 items-center justify-center bg-cream/10 text-cream/80 transition-colors duration-300 hover:bg-pixel hover:text-primary-deep"
                 >
                   <Icon name={icon} className="h-4 w-4" />
                 </a>
@@ -39,10 +39,8 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-cream/55">
-              Layanan
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <h3 className="type-label text-cream/50">Layanan</h3>
+            <ul className="type-body mt-5 space-y-3">
               {allServices.map((cat) => (
                 <li key={cat.slug}>
                   <Link
@@ -57,10 +55,8 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-cream/55">
-              Perusahaan
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <h3 className="type-label text-cream/50">Perusahaan</h3>
+            <ul className="type-body mt-5 space-y-3">
               {companyLinks.map((link) => (
                 <li key={link.to}>
                   <Link
@@ -75,10 +71,8 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-cream/55">
-              Kontak
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-cream/85">
+            <h3 className="type-label text-cream/50">Kontak</h3>
+            <ul className="type-body mt-5 space-y-3 text-cream/85">
               <li>
                 <a href={`mailto:${site.email}`} className="suki-link hover:text-cream">
                   {site.email}
@@ -94,10 +88,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-cream/15 pt-6 text-xs text-cream/60 sm:flex-row sm:items-center">
+        <div className="type-label mt-16 flex flex-col items-start justify-between gap-4 normal-case tracking-[0.02em] text-cream/55 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-6">
-            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-cream/75">
+            <span className="type-label inline-flex items-center gap-2 text-cream/75">
               <span className="h-1.5 w-1.5 bg-pixel" />
               {site.tagline}
             </span>
@@ -105,7 +99,7 @@ export default function Footer() {
               href="https://streamlinehq.com/icons/pixel"
               target="_blank"
               rel="noopener noreferrer"
-              className="suki-link text-cream/50 hover:text-cream/80"
+              className="suki-link text-cream/45 hover:text-cream/80"
             >
               Icons: Streamline Pixel (CC BY 4.0)
             </a>

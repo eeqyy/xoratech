@@ -39,7 +39,7 @@ const initialForm = {
   service: '',
   budget: '',
   message: '',
-  website: '', // honeypot anti-spam
+  website: '',
 }
 
 export default function KontakPage() {
@@ -97,9 +97,8 @@ export default function KontakPage() {
   }
 
   const inputCls =
-    'w-full border-b border-primary/25 bg-transparent px-0 py-3 text-sm text-primary placeholder:text-primary/40 outline-none transition-colors duration-300 focus:border-primary'
-  const labelCls =
-    'block font-mono text-[11px] uppercase tracking-[0.16em] text-primary/60'
+    'type-body w-full border-b border-primary/25 bg-transparent px-0 py-3 text-primary placeholder:text-primary/40 outline-none transition-colors duration-300 focus:border-primary'
+  const labelCls = 'type-label block text-primary/55'
 
   const contactCards = [
     { label: 'Email', value: site.email, href: `mailto:${site.email}`, external: false },
@@ -122,46 +121,39 @@ export default function KontakPage() {
         description="Ceritakan kebutuhan Anda secara singkat. Tim kami akan menghubungi kembali dalam 1×24 jam kerja."
       />
 
-      <section data-nav-theme="light" className="bg-cream py-14 sm:py-20">
+      <section data-nav-theme="light" className="bg-cream pb-24 pt-10 sm:pb-32">
         <div className="editorial-wrap">
-          <div className="grid gap-12 lg:grid-cols-12">
+          <div className="grid gap-16 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary/55">
-                Info Kontak
-              </h2>
-              <div className="mt-6 divide-y divide-primary/12 border-y border-primary/12">
+              <h2 className="type-label text-primary/55">Info Kontak</h2>
+              <div className="mt-7 space-y-6">
                 {contactCards.map(({ label, value, href, external }) => (
-                  <div key={label} className="py-5">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-primary/50">
-                      {label}
-                    </p>
+                  <div key={label}>
+                    <p className="type-label text-primary/45">{label}</p>
                     {href ? (
                       <a
                         href={href}
                         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                        className="suki-link mt-1.5 text-base font-medium text-primary"
+                        className="type-body suki-link mt-1 font-medium text-primary"
                       >
                         {value}{external ? ' ↗' : ''}
                       </a>
                     ) : (
-                      <p className="mt-1.5 text-base font-medium text-primary">{value}</p>
+                      <p className="type-body mt-1 font-medium text-primary">{value}</p>
                     )}
                   </div>
                 ))}
               </div>
-              <div className="mt-8 flex flex-wrap gap-2">
+              <div className="mt-10 flex flex-wrap gap-2">
                 <PixelTag>Fast Response</PixelTag>
                 <PixelTag>Gratis Estimasi</PixelTag>
               </div>
             </div>
 
             <div className="lg:col-span-8">
-              <form
-                onSubmit={handleSubmit}
-                className="border-t border-primary/15 pt-8 lg:pl-8"
-              >
+              <form onSubmit={handleSubmit} className="lg:pl-8">
                 {!isSupabaseConfigured && (
-                  <div className="mb-8 border border-amber-500/60 bg-amber-50/70 p-4 text-sm text-amber-900">
+                  <div className="type-body mb-8 bg-amber-50 p-4 text-amber-900">
                     <strong>Mode demo:</strong> tambahkan <code>VITE_SUPABASE_URL</code> &amp;{' '}
                     <code>VITE_SUPABASE_ANON_KEY</code> di file <code>.env</code> untuk menyimpan pesan ke database.
                   </div>
@@ -180,7 +172,7 @@ export default function KontakPage() {
                   />
                 </div>
 
-                <div className="grid gap-8 sm:grid-cols-2">
+                <div className="grid gap-9 sm:grid-cols-2">
                   <div>
                     <label className={labelCls} htmlFor="name">Nama</label>
                     <input
@@ -235,7 +227,7 @@ export default function KontakPage() {
                   </div>
                 </div>
 
-                <div className="mt-8">
+                <div className="mt-9">
                   <label className={labelCls} htmlFor="service">Layanan yang diinginkan</label>
                   <select id="service" name="service" value={form.service} onChange={handleChange} className={inputCls}>
                     <option value="">— Pilih layanan —</option>
@@ -245,7 +237,7 @@ export default function KontakPage() {
                   </select>
                 </div>
 
-                <div className="mt-8">
+                <div className="mt-9">
                   <label className={labelCls} htmlFor="message">Keperluan</label>
                   <textarea
                     id="message"
@@ -263,7 +255,8 @@ export default function KontakPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="group mt-10 inline-flex w-full items-center justify-center gap-3 border border-primary bg-primary px-8 py-4 text-sm font-medium text-cream transition-colors duration-300 hover:bg-primary-deep hover:border-primary-deep disabled:opacity-60 sm:w-auto"
+                  style={{ '--btn-fill': '#020F2C' }}
+                  className="suki-btn type-body group mt-10 inline-flex w-full items-center justify-center gap-3 border border-primary bg-primary px-8 py-4 font-medium text-cream transition-colors duration-300 hover:border-primary-deep disabled:opacity-60 sm:w-auto"
                 >
                   {submitting ? (
                     <>
@@ -307,10 +300,10 @@ export default function KontakPage() {
               {status.type === 'success' ? (
                 <Icon name="check" className="h-3.5 w-3.5" />
               ) : (
-                <span className="text-xs font-bold leading-none">!</span>
+                <span className="type-label font-bold leading-none">!</span>
               )}
             </span>
-            <p className="text-sm leading-relaxed">{status.message}</p>
+            <p className="type-body">{status.message}</p>
             <button
               type="button"
               onClick={() => setStatus({ type: '', message: '' })}

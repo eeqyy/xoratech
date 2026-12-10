@@ -28,17 +28,17 @@ export default function TentangPage() {
       {/* Opening Dark Header */}
       <section data-nav-theme="dark" className="bg-primary py-16 text-cream sm:py-24">
         <div className="editorial-wrap">
-          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <SectionKicker index="TENTANG" dark>Kisah Xora</SectionKicker>
               <RevealHeading
                 as="h1"
                 lines={['Partner digital yang', 'tumbuh bersama klien']}
-                className="text-4xl font-medium leading-[1.04] tracking-[-0.035em] text-cream sm:text-5xl lg:text-[4rem]"
+                className="type-display text-cream"
               />
             </div>
             <div className="lg:col-span-5">
-              <p className="text-base leading-relaxed text-cream/80 lg:ml-auto lg:max-w-md">
+              <p className="type-body text-cream/80 lg:ml-auto lg:max-w-md">
                 {origin.lead}
               </p>
             </div>
@@ -47,16 +47,13 @@ export default function TentangPage() {
       </section>
 
       {/* Bab 01: Teks Kiri — Foto Studio Kanan */}
-      <section data-nav-theme="light" className="bg-cream py-20 sm:py-28">
+      <section data-nav-theme="light" className="bg-cream py-24 sm:py-28">
         <div className="editorial-wrap">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-20">
             <div className="lg:col-span-6">
               <SectionKicker index="BAB 01">Latar Belakang</SectionKicker>
-              <RevealHeading
-                lines={origin.titleLines}
-                className="text-3xl font-medium leading-[1.05] tracking-[-0.03em] text-primary sm:text-4xl"
-              />
-              <div className="mt-6 space-y-4 text-sm leading-relaxed text-primary/75 sm:text-base">
+              <RevealHeading lines={origin.titleLines} className="type-title text-primary" />
+              <div className="type-body mt-7 space-y-5 text-primary/75">
                 {origin.paragraphs.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -84,9 +81,9 @@ export default function TentangPage() {
       </section>
 
       {/* Bab 02: Foto Kiri — Visi & Misi Kanan */}
-      <section data-nav-theme="light" className="border-t border-primary/12 bg-cream py-20 sm:py-28">
+      <section data-nav-theme="light" className="bg-cream pb-24 pt-8 sm:pb-28 sm:pt-12">
         <div className="editorial-wrap">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-20">
             <div className="order-2 lg:order-1 lg:col-span-5">
               <EditorialPhoto
                 src={philosophy.photo.image}
@@ -101,20 +98,20 @@ export default function TentangPage() {
 
             <div className="order-1 lg:order-2 lg:col-span-7">
               <SectionKicker index="BAB 02">Arah &amp; Prinsip</SectionKicker>
-              <div className="border-t border-primary/15 pt-6">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary/50">Visi</p>
-                <p className="mt-3 text-xl font-medium leading-snug tracking-[-0.02em] text-primary sm:text-2xl">
+              <div>
+                <p className="type-label text-primary/50">Visi</p>
+                <p className="type-sub mt-3 text-primary">
                   Menjadi partner digital paling tepercaya untuk bertumbuhnya bisnis dan institusi
                   di Indonesia melalui teknologi yang relevan.
                 </p>
               </div>
 
-              <div className="mt-10">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary/50">Misi</p>
-                <ul className="mt-4 divide-y divide-primary/12 border-y border-primary/12">
+              <div className="mt-12">
+                <p className="type-label text-primary/50">Misi</p>
+                <ul className="type-body mt-5 space-y-4">
                   {missions.map((m, idx) => (
-                    <li key={m} className="flex items-baseline gap-5 py-4 text-sm leading-relaxed text-primary/80 sm:text-base">
-                      <span className="font-mono text-xs text-primary/45">
+                    <li key={m} className="flex items-baseline gap-5 text-primary/80">
+                      <span className="type-label text-primary/45">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <span>{m}</span>
@@ -129,16 +126,14 @@ export default function TentangPage() {
 
       {/* Jejak Angka */}
       <section data-nav-theme="dark" className="bg-primary text-cream">
-        <div className="editorial-wrap py-16 sm:py-20">
-          <div className="grid grid-cols-2 gap-y-8 md:grid-cols-4 md:divide-x md:divide-cream/15">
+        <div className="editorial-wrap py-20 sm:py-24">
+          <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
             {stats.map((stat) => (
-              <div key={stat.label} className="md:px-8 md:first:pl-0 md:last:pr-0">
-                <div className="text-4xl font-medium tracking-[-0.04em] sm:text-5xl">
+              <div key={stat.label}>
+                <div className="type-display text-cream">
                   <CountUp value={stat.value} suffix={stat.suffix} />
                 </div>
-                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-pixel">
-                  {stat.label}
-                </p>
+                <p className="type-label mt-3 text-pixel">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -146,7 +141,7 @@ export default function TentangPage() {
       </section>
 
       {/* Budaya Tim & Ajakan Kolaborasi */}
-      <section data-nav-theme="light" className="bg-cream py-20 sm:py-28">
+      <section data-nav-theme="light" className="bg-cream py-24 sm:py-28">
         <div className="editorial-wrap">
           <EditorialPhoto
             src={culturePhoto.image}
@@ -159,20 +154,21 @@ export default function TentangPage() {
             parallaxOffset={36}
           />
 
-          <div className="mt-16 flex flex-col justify-between gap-6 border-t border-primary/15 pt-10 md:flex-row md:items-end">
+          <div className="mt-20 flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div>
               <SectionKicker index="BAB 03">Kolaborasi</SectionKicker>
               <RevealHeading
                 lines={['Tertarik bekerja bersama kami?']}
-                className="text-3xl font-medium leading-[1.06] tracking-[-0.03em] text-primary sm:text-4xl"
+                className="type-title text-primary"
               />
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-primary/70 sm:text-base">
+              <p className="type-body mt-4 max-w-xl text-primary/70">
                 Ceritakan kebutuhan proyek Anda. Tim kami akan merespons dalam satu hari kerja.
               </p>
             </div>
             <Link
               to="/kontak"
-              className="group inline-flex shrink-0 items-center gap-3 border border-primary bg-primary px-7 py-3.5 text-sm font-medium text-cream transition-colors duration-300 hover:bg-primary-deep hover:border-primary-deep"
+              style={{ '--btn-fill': '#020F2C' }}
+              className="suki-btn type-body group inline-flex shrink-0 items-center gap-3 border border-primary bg-primary px-7 py-3.5 font-medium text-cream transition-colors duration-300 hover:border-primary-deep"
             >
               <span>Mulai Konsultasi</span>
               <PixelArrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />

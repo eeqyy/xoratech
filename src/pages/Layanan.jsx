@@ -27,25 +27,21 @@ export default function LayananPage() {
           <section
             key={cat.slug}
             data-nav-theme={dark ? 'dark' : 'light'}
-            className={`py-16 sm:py-20 ${
-              dark ? 'bg-primary text-cream' : 'border-t border-primary/12 bg-cream text-primary'
-            }`}
+            className={`py-20 sm:py-24 ${dark ? 'bg-primary text-cream' : 'bg-cream text-primary'}`}
           >
             <div className="editorial-wrap">
-              <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+              <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
                 <div className="lg:col-span-7">
                   <SectionKicker index={`0${idx + 1}`} dark={dark}>
                     {cat.kicker}
                   </SectionKicker>
                   <RevealHeading
                     lines={[cat.title]}
-                    className={`text-3xl font-medium tracking-[-0.03em] sm:text-4xl ${
-                      dark ? 'text-cream' : 'text-primary'
-                    }`}
+                    className={`type-title ${dark ? 'text-cream' : 'text-primary'}`}
                   />
                 </div>
-                <div className="flex flex-col items-start gap-3 lg:col-span-5 lg:items-end lg:text-right">
-                  <p className={`max-w-md text-sm leading-relaxed ${dark ? 'text-cream/75' : 'text-primary/65'}`}>
+                <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end lg:text-right">
+                  <p className={`type-body max-w-md ${dark ? 'text-cream/75' : 'text-primary/65'}`}>
                     {cat.description}
                   </p>
                   <ArrowLink to={`/layanan/${cat.slug}`} dark={dark}>
@@ -54,29 +50,19 @@ export default function LayananPage() {
                 </div>
               </div>
 
-              {/* 3 kolom penuh memanfaatkan seluruh lebar tanpa gutter kiri kosong */}
-              <div
-                className={`mt-10 grid border-t sm:grid-cols-2 lg:grid-cols-3 ${
-                  dark ? 'border-cream/15' : 'border-primary/12'
-                }`}
-              >
+              {/* Grid 3 kolom bersih dipisahkan oleh spasi lega tanpa garis kotak */}
+              <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
                 {cat.services.map((s, sIdx) => (
                   <Link
                     key={s.slug}
                     to={`/layanan/${cat.slug}/${s.slug}`}
-                    className={`group flex flex-col justify-between border-b py-6 transition-colors duration-300 sm:px-6 lg:border-r lg:[&:nth-child(3n)]:border-r-0 lg:[&:nth-child(3n+1)]:pl-0 lg:[&:nth-child(3n)]:pr-0 ${
-                      dark
-                        ? 'border-cream/15 hover:bg-cream/[0.04]'
-                        : 'border-primary/12 hover:bg-primary/[0.025]'
+                    className={`group flex flex-col justify-between p-5 -mx-5 transition-colors duration-300 ${
+                      dark ? 'hover:bg-cream/[0.05]' : 'hover:bg-primary/[0.03]'
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between">
-                        <span
-                          className={`font-mono text-[11px] uppercase tracking-[0.14em] ${
-                            dark ? 'text-pixel/85' : 'text-primary/45'
-                          }`}
-                        >
+                      <div className="type-label flex items-center justify-between">
+                        <span className={dark ? 'text-pixel/85' : 'text-primary/45'}>
                           {String(sIdx + 1).padStart(2, '0')} · {s.timeline}
                         </span>
                         <PixelArrow
@@ -85,20 +71,16 @@ export default function LayananPage() {
                           }`}
                         />
                       </div>
-                      <h3 className="mt-4 text-xl font-medium tracking-[-0.02em]">
+                      <h3 className="type-sub mt-4 transition-transform duration-300 group-hover:translate-x-1">
                         {s.title}
                       </h3>
-                      <p
-                        className={`mt-2 text-sm leading-relaxed ${
-                          dark ? 'text-cream/70' : 'text-primary/65'
-                        }`}
-                      >
+                      <p className={`type-body mt-2.5 ${dark ? 'text-cream/70' : 'text-primary/65'}`}>
                         {s.short}
                       </p>
                     </div>
                     <div
-                      className={`mt-5 flex items-center justify-between border-t pt-3.5 font-mono text-[11px] uppercase tracking-[0.12em] ${
-                        dark ? 'border-cream/12 text-cream/75' : 'border-primary/10 text-primary/65'
+                      className={`type-label mt-6 flex items-center justify-between ${
+                        dark ? 'text-cream/70' : 'text-primary/60'
                       }`}
                     >
                       <span>Mulai {s.startingPrice}</span>
