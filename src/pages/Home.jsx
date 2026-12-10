@@ -1,7 +1,10 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
 import Hero from '../components/motion/Hero'
 import RevealHeading from '../components/motion/RevealHeading'
 import { Reveal } from '../components/motion/Reveal'
+import { EASE } from '../components/motion/constants'
 import { SectionKicker, ArrowLink, Marquee, PixelTag } from '../components/ui/Button.jsx'
 import PixelArrow from '../components/ui/PixelArrow'
 import Magnetic from '../components/ui/Magnetic'
@@ -236,91 +239,136 @@ function ManifestoInterlude() {
   )
 }
 
-/* BAB 03: Sticky Narasi + Foto di Kiri — Katalog Layanan Mengalir di Kanan */
+/* BAB 03: Layanan Interaktif per Kategori — Tab Visual + Foto Khusus + Kartu Layanan Tegas */
 function ServicesChapter() {
   const { servicesStory } = storyChapters
   const categoryList = Object.values(services)
+  const [activeSlug, setActiveSlug] = useState(categoryList[0].slug)
+  const activeCategory = services[activeSlug] || categoryList[0]
 
   return (
     <section id="bab-03" data-nav-theme="light" className="bg-cream pb-28 pt-12 sm:pb-36 sm:pt-16">
       <div className="editorial-wrap">
-        <div className="grid gap-16 lg:grid-cols-12 lg:items-start lg:gap-20">
-          <div className="lg:sticky lg:top-28 lg:col-span-5">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
             <SectionKicker index={`BAB ${servicesStory.index}`}>
               {servicesStory.kicker}
             </SectionKicker>
             <RevealHeading lines={servicesStory.titleLines} className="type-title text-primary" />
-            <p className="type-body mt-6 text-primary/70">
+          </div>
+          <div className="flex flex-col items-start gap-5 lg:col-span-5 lg:items-end lg:text-right">
+            <p className="type-body max-w-md text-primary/70">
               {servicesStory.description}
             </p>
-            <div className="mt-8">
-              <ArrowLink to="/layanan">Jelajahi semua 25 layanan</ArrowLink>
-            </div>
-
-            <div className="mt-12">
-              <EditorialPhoto
-                src={servicesStory.photo.image}
-                alt={servicesStory.photo.alt}
-                figure={servicesStory.photo.figure}
-                aspect={servicesStory.photo.aspect}
-                tone={servicesStory.photo.tone}
-                photoHint={servicesStory.photo.photoHint}
-                caption={servicesStory.photo.caption}
-                parallaxOffset={24}
-              />
-            </div>
-          </div>
-
-          {/* Kategori layanan dipisahkan ruang lega (tanpa jaring garis) */}
-          <div className="space-y-16 lg:col-span-7">
-            {categoryList.map((cat, idx) => (
-              <Reveal key={cat.slug} delay={0.05 * idx} y={18}>
-                <div>
-                  <div className="type-label flex items-center justify-between text-primary/50">
-                    <span>0{idx + 1} · {cat.kicker}</span>
-                    <span>{cat.services.length} sub-layanan</span>
-                  </div>
-
-                  <Link to={`/layanan/${cat.slug}`} className="group mt-4 flex items-center justify-between gap-4">
-                    <h3 className="type-title text-primary transition-transform duration-300 group-hover:translate-x-1">
-                      {cat.title}
-                    </h3>
-                    <PixelArrow className="h-4 w-4 shrink-0 text-primary/45 transition-all duration-300 group-hover:translate-x-1.5 group-hover:text-primary" />
-                  </Link>
-
-                  <p className="type-body mt-4 max-w-xl text-primary/65">
-                    {cat.description}
-                  </p>
-
-                  <ul className="mt-7 grid gap-x-10 gap-y-3 sm:grid-cols-2">
-                    {cat.services.slice(0, 6).map((sub) => (
-                      <li key={sub.slug}>
-                        <Link
-                          to={`/layanan/${cat.slug}/${sub.slug}`}
-                          className="type-body group flex items-center justify-between py-1.5 text-primary/80 transition-colors duration-300 hover:text-primary"
-                        >
-                          <span className="inline-flex items-center gap-2.5 transition-transform duration-300 group-hover:translate-x-1">
-                            <span className="h-1 w-1 bg-primary/30 transition-colors duration-300 group-hover:bg-primary" />
-                            {sub.title}
-                          </span>
-                          <span className="type-label text-primary/45 transition-colors duration-300 group-hover:text-primary">
-                            {sub.startingPrice}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-6">
-                    <Link to={`/layanan/${cat.slug}`} className="type-label suki-link text-primary">
-                      Lihat semua {cat.title} →
-                    </Link>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+            <ArrowLink to="/layanan">Jelajahi semua 25 layanan</ArrowLink>
           </div>
         </div>
+
+        {/* 3 Pemilih Kategori yang Jelas & Kontras */}
+        <div
+          role="tablist"
+          aria-label="Kategori layanan Xora"
+          className="mt-12 grid gap-4 md:grid-cols-3"
+        >
+          {categoryList.map((cat) => {
+            const isActive = cat.slug === activeCategory.slug
+            return (
+              <button
+                key={cat.slug}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveSlug(cat.slug)}
+                className={`group flex flex-col items-start justify-between p-6 text-left transition-colors duration-300 ${
+                  isActive
+                    ? 'bg-primary text-cream'
+                    : 'bg-[#F2F5FB] text-primary hover:bg-[#E6ECF8]'
+                }`}
+              >
+                <div className="type-label flex w-full items-center justify-between">
+                  <span className="inline-flex items-center gap-2">
+                    <span
+                      className={`h-1.5 w-1.5 ${
+                        isActive ? 'bg-pixel' : 'bg-primary/40 group-hover:bg-primary'
+                      }`}
+                    />
+                    {cat.index} · {cat.kicker}
+                  </span>
+                  <span className={isActive ? 'text-pixel' : 'text-primary/50'}>
+                    {cat.services.length} layanan
+                  </span>
+                </div>
+                <span className="type-sub mt-4 block">{cat.title}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Panel Isi Kategori Aktif: Foto Kiri + Kartu Sub-Layanan Tegas di Kanan */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeCategory.slug}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.4, ease: EASE }}
+            className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12"
+          >
+            {/* Kiri: Foto Kategori + Deskripsi */}
+            <div className="lg:col-span-5">
+              <EditorialPhoto
+                src={activeCategory.image}
+                alt={activeCategory.imageAlt}
+                figure={activeCategory.figure}
+                aspect="landscape"
+                tone="cobalt"
+                caption={activeCategory.imageCaption}
+                parallaxOffset={22}
+              />
+              <p className="type-body mt-6 text-primary/75">
+                {activeCategory.description}
+              </p>
+              <div className="mt-7">
+                <Link
+                  to={`/layanan/${activeCategory.slug}`}
+                  style={{ '--btn-fill': '#020F2C' }}
+                  className="suki-btn type-body group inline-flex items-center gap-3 border border-primary bg-primary px-6 py-3 font-medium text-cream transition-colors duration-300 hover:border-primary-deep"
+                >
+                  <span>Semua {activeCategory.title}</span>
+                  <PixelArrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Kanan: Kartu Sub-Layanan dengan Permukaan Tonal Jelas */}
+            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+              {activeCategory.services.slice(0, 6).map((sub, idx) => (
+                <Link
+                  key={sub.slug}
+                  to={`/layanan/${activeCategory.slug}/${sub.slug}`}
+                  className="group flex flex-col justify-between bg-[#F2F5FB] p-6 text-primary transition-colors duration-300 hover:bg-primary hover:text-cream"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="type-label bg-primary/[0.08] px-2.5 py-1 text-primary transition-colors duration-300 group-hover:bg-cream/15 group-hover:text-pixel">
+                        {String(idx + 1).padStart(2, '0')} · {sub.tag}
+                      </span>
+                      <PixelArrow className="h-3.5 w-3.5 text-primary/45 transition-all duration-300 group-hover:translate-x-1 group-hover:text-pixel" />
+                    </div>
+                    <h3 className="type-sub mt-5">{sub.title}</h3>
+                    <p className="type-body mt-2 text-primary/70 transition-colors duration-300 group-hover:text-cream/80">
+                      {sub.short}
+                    </p>
+                  </div>
+                  <div className="type-label mt-6 flex items-center justify-between text-primary/60 transition-colors duration-300 group-hover:text-cream/80">
+                    <span>Mulai {sub.startingPrice}</span>
+                    <span>{sub.timeline}</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   )

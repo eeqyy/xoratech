@@ -1,14 +1,20 @@
 export const services = {
   website: {
     slug: 'website',
+    index: '01',
     title: 'Website Development',
     kicker: 'WEB & DIGITAL',
     description:
       'Website development cepat, rapi, dan SEO-friendly untuk kebutuhan bisnis, institusi, sekolah, hingga pemerintahan.',
     icon: 'globe',
+    image: '/images/service-website.jpg',
+    imageAlt: 'Pengembangan website modern pada laptop di meja kerja bersih',
+    imageCaption: 'Pengembangan website responsif, cepat, dan ramah mesin pencari.',
+    figure: 'SVC. 01',
     services: [
       {
         slug: 'company-profile',
+        tag: 'Korporasi',
         title: 'Company Profile',
         startingPrice: 'Rp 2,5jt',
         timeline: '7 – 14 hari kerja',
@@ -25,6 +31,7 @@ export const services = {
       },
       {
         slug: 'landing-page',
+        tag: 'Konversi',
         title: 'Landing Page',
         startingPrice: 'Rp 1,5jt',
         timeline: '3 – 7 hari kerja',
@@ -41,6 +48,7 @@ export const services = {
       },
       {
         slug: 'website-sekolah',
+        tag: 'Pendidikan',
         title: 'Website Sekolah',
         startingPrice: 'Rp 3,5jt',
         timeline: '10 – 21 hari kerja',
@@ -57,6 +65,7 @@ export const services = {
       },
       {
         slug: 'website-desa',
+        tag: 'Desa & Publik',
         title: 'Website Desa',
         startingPrice: 'Rp 3jt',
         timeline: '10 – 18 hari kerja',
@@ -73,6 +82,7 @@ export const services = {
       },
       {
         slug: 'website-umkm',
+        tag: 'UMKM',
         title: 'Website UMKM',
         startingPrice: 'Rp 1,5jt',
         timeline: '5 – 10 hari kerja',
@@ -89,6 +99,7 @@ export const services = {
       },
       {
         slug: 'website-pemerintahan',
+        tag: 'Instansi',
         title: 'Website Pemerintahan',
         startingPrice: 'Rp 6jt',
         timeline: '14 – 30 hari kerja',
@@ -105,6 +116,7 @@ export const services = {
       },
       {
         slug: 'e-commerce',
+        tag: 'Toko Online',
         title: 'E-Commerce',
         startingPrice: 'Rp 5jt',
         timeline: '14 – 30 hari kerja',
@@ -121,6 +133,7 @@ export const services = {
       },
       {
         slug: 'custom-website',
+        tag: 'Custom',
         title: 'Custom Website',
         startingPrice: 'Rp 5jt',
         timeline: '2 – 6 minggu',
@@ -139,14 +152,20 @@ export const services = {
   },
   application: {
     slug: 'application',
+    index: '02',
     title: 'Application Development',
     kicker: 'MOBILE & WEB APP',
     description:
       'Aplikasi Android/iOS dan web application yang aman, cepat, dan siap menjadi tulang punggung bisnis digital Anda.',
     icon: 'device',
+    image: '/images/service-app.jpg',
+    imageAlt: 'Antarmuka aplikasi mobile modern pada perangkat smartphone',
+    imageCaption: 'Aplikasi mobile dan web real-time untuk operasional bisnis modern.',
+    figure: 'SVC. 02',
     services: [
       {
         slug: 'aplikasi-android',
+        tag: 'Android',
         title: 'Aplikasi Android',
         startingPrice: 'Rp 8jt',
         timeline: '4 – 8 minggu',
@@ -163,6 +182,7 @@ export const services = {
       },
       {
         slug: 'aplikasi-ios',
+        tag: 'iOS',
         title: 'Aplikasi iOS',
         startingPrice: 'Rp 10jt',
         timeline: '4 – 8 minggu',
@@ -179,6 +199,7 @@ export const services = {
       },
       {
         slug: 'web-application',
+        tag: 'Web App',
         title: 'Web Application',
         startingPrice: 'Rp 6jt',
         timeline: '3 – 6 minggu',
@@ -195,6 +216,7 @@ export const services = {
       },
       {
         slug: 'sistem-informasi',
+        tag: 'Institusi',
         title: 'Sistem Informasi',
         startingPrice: 'Rp 8jt',
         timeline: '4 – 8 minggu',
@@ -211,6 +233,7 @@ export const services = {
       },
       {
         slug: 'dashboard-admin',
+        tag: 'Analitik',
         title: 'Dashboard Admin',
         startingPrice: 'Rp 5jt',
         timeline: '2 – 4 minggu',
@@ -227,6 +250,7 @@ export const services = {
       },
       {
         slug: 'erp-sederhana',
+        tag: 'Bisnis',
         title: 'ERP Sederhana',
         startingPrice: 'Rp 12jt',
         timeline: '5 – 10 minggu',
@@ -243,6 +267,7 @@ export const services = {
       },
       {
         slug: 'pos-kasir',
+        tag: 'Retail & F&B',
         title: 'POS (Kasir)',
         startingPrice: 'Rp 4,5jt',
         timeline: '2 – 4 minggu',
@@ -261,14 +286,20 @@ export const services = {
   },
   software: {
     slug: 'software',
+    index: '03',
     title: 'Software & IT Support',
     kicker: 'INFRASTRUKTUR',
     description:
       'Dukungan teknis dan infrastruktur: server, domain, email, hingga maintenance berkala agar sistem bisnis selalu prima.',
     icon: 'gear',
+    image: '/images/service-software.jpg',
+    imageAlt: 'Infrastruktur server dan perangkat jaringan pada pusat data modern',
+    imageCaption: 'Infrastruktur server, keamanan, backup, dan perawatan sistem berkala.',
+    figure: 'SVC. 03',
     services: [
       {
         slug: 'instalasi-server',
+        tag: 'Server',
         title: 'Instalasi Server',
         startingPrice: 'Rp 1,5jt',
         timeline: '1 – 3 hari kerja',
@@ -285,6 +316,7 @@ export const services = {
       },
       {
         slug: 'maintenance-website',
+        tag: 'Maintenance',
         title: 'Maintenance Website',
         startingPrice: 'Rp 750rb/bln',
         timeline: 'Berjalan bulanan',
@@ -301,6 +333,7 @@ export const services = {
       },
       {
         slug: 'maintenance-aplikasi',
+        tag: 'Maintenance',
         title: 'Maintenance Aplikasi',
         startingPrice: 'Rp 1,5jt/bln',
         timeline: 'Berjalan bulanan',
@@ -317,6 +350,7 @@ export const services = {
       },
       {
         slug: 'perbaikan-bug',
+        tag: 'Debugging',
         title: 'Perbaikan Bug',
         startingPrice: 'Rp 500rb',
         timeline: '1 – 5 hari kerja',
@@ -333,6 +367,7 @@ export const services = {
       },
       {
         slug: 'konsultasi-it',
+        tag: 'Strategi',
         title: 'Konsultasi IT',
         startingPrice: 'Rp 750rb',
         timeline: '1 – 3 sesi',
@@ -349,6 +384,7 @@ export const services = {
       },
       {
         slug: 'backup-data',
+        tag: 'Keamanan',
         title: 'Backup Data',
         startingPrice: 'Rp 750rb',
         timeline: '1 – 2 hari kerja',
@@ -365,6 +401,7 @@ export const services = {
       },
       {
         slug: 'migrasi-server',
+        tag: 'Server',
         title: 'Migrasi Server',
         startingPrice: 'Rp 1,5jt',
         timeline: '1 – 3 hari kerja',
@@ -381,6 +418,7 @@ export const services = {
       },
       {
         slug: 'optimasi-performa',
+        tag: 'Kecepatan',
         title: 'Optimasi Performa',
         startingPrice: 'Rp 1,5jt',
         timeline: '3 – 7 hari kerja',
@@ -397,6 +435,7 @@ export const services = {
       },
       {
         slug: 'setup-domain-hosting',
+        tag: 'Hosting',
         title: 'Setup Domain & Hosting',
         startingPrice: 'Rp 500rb',
         timeline: '1 hari kerja',
@@ -413,6 +452,7 @@ export const services = {
       },
       {
         slug: 'email-bisnis',
+        tag: 'Komunikasi',
         title: 'Email Bisnis',
         startingPrice: 'Rp 500rb',
         timeline: '1 – 2 hari kerja',

@@ -3,6 +3,7 @@ import { Link, useParams, Navigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import RevealHeading from '../components/motion/RevealHeading'
 import { SectionKicker, PixelTag } from '../components/ui/Button.jsx'
+import EditorialPhoto from '../components/ui/EditorialPhoto'
 import Icon from '../components/ui/Icon'
 import PixelArrow from '../components/ui/PixelArrow'
 import { services, findService } from '../data/services'
@@ -36,15 +37,30 @@ function CategoryLanding({ category }) {
 
       <section data-nav-theme="dark" className="bg-primary py-16 text-cream sm:py-24">
         <div className="editorial-wrap">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <SectionKicker dark>{category.kicker}</SectionKicker>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+            <div className="lg:col-span-6">
+              <SectionKicker index={`KATEGORI ${category.index}`} dark>
+                {category.kicker}
+              </SectionKicker>
               <RevealHeading as="h1" lines={[category.title]} className="type-display text-cream" />
-            </div>
-            <div className="lg:col-span-5">
-              <p className="type-body text-cream/75 lg:ml-auto lg:max-w-md">
+              <p className="type-body mt-5 max-w-xl text-cream/80">
                 {category.description}
               </p>
+              <p className="type-label mt-6 text-pixel">
+                {category.services.length} jenis layanan tersedia
+              </p>
+            </div>
+            <div className="lg:col-span-6">
+              <EditorialPhoto
+                src={category.image}
+                alt={category.imageAlt}
+                figure={category.figure}
+                aspect="landscape"
+                tone="deep"
+                caption={category.imageCaption}
+                dark
+                parallaxOffset={22}
+              />
             </div>
           </div>
         </div>
@@ -52,26 +68,28 @@ function CategoryLanding({ category }) {
 
       <section data-nav-theme="light" className="bg-cream py-20 sm:py-24">
         <div className="editorial-wrap">
-          <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {category.services.map((s, idx) => (
               <Link
                 key={s.slug}
                 to={`/layanan/${category.slug}/${s.slug}`}
-                className="group -mx-5 flex flex-col justify-between p-5 transition-colors duration-300 hover:bg-primary/[0.03]"
+                className="group flex flex-col justify-between bg-[#F2F5FB] p-6 text-primary transition-colors duration-300 hover:bg-primary hover:text-cream"
               >
                 <div>
-                  <div className="type-label flex items-center justify-between text-primary/45">
-                    <span>{String(idx + 1).padStart(2, '0')} · {s.timeline}</span>
-                    <PixelArrow className="h-3.5 w-3.5 transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary" />
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="type-label bg-primary/[0.08] px-2.5 py-1 text-primary transition-colors duration-300 group-hover:bg-cream/15 group-hover:text-pixel">
+                      {String(idx + 1).padStart(2, '0')} · {s.tag}
+                    </span>
+                    <PixelArrow className="h-3.5 w-3.5 text-primary/45 transition-all duration-300 group-hover:translate-x-1 group-hover:text-pixel" />
                   </div>
-                  <h2 className="type-sub mt-4 text-primary transition-transform duration-300 group-hover:translate-x-1">
-                    {s.title}
-                  </h2>
-                  <p className="type-body mt-2.5 text-primary/65">{s.short}</p>
+                  <h2 className="type-sub mt-5">{s.title}</h2>
+                  <p className="type-body mt-2.5 text-primary/70 transition-colors duration-300 group-hover:text-cream/80">
+                    {s.short}
+                  </p>
                 </div>
-                <div className="type-label mt-6 flex items-center justify-between text-primary/60">
+                <div className="type-label mt-7 flex items-center justify-between text-primary/60 transition-colors duration-300 group-hover:text-cream/80">
                   <span>Mulai {s.startingPrice}</span>
-                  <span className="group-hover:text-primary">Detail →</span>
+                  <span>{s.timeline}</span>
                 </div>
               </Link>
             ))}
