@@ -14,7 +14,7 @@ export default function Logo({ className = '', variant = 'light' }) {
         style={{ imageRendering: 'pixelated' }}
       />
       <span
-        className={`font-pixel text-2xl leading-none tracking-[0.08em] ${
+        className={`type-sub leading-none tracking-[0.04em] ${
           dark ? 'text-cream' : 'text-primary'
         }`}
       >

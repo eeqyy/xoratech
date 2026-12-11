@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <meta name="description" content="Portfolio profesional" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a href="#home" class="logo">Portfolio</a>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container">
+        <h1>Halo, saya <span class="highlight">Nama Anda</span></h1>
+        <p>Web Developer & Designer</p>
+        <a href="#projects" class="btn">Lihat Karya</a>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <h2>Tentang Saya</h2>
+        <p>Deskripsi singkat tentang diri Anda, pengalaman, dan minat.</p>
+      </div>
+    </section>
+
+    <section id="skills" class="skills">
+      <div class="container">
+        <h2>Keahlian</h2>
+        <ul class="skill-list">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>React</li>
+          <li>Node.js</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" class="projects">
+      <div class="container">
+        <h2>Proyek</h2>
+        <div class="project-grid">
+          <article class="project-card">
+            <h3>Proyek 1</h3>
+            <p>Deskripsi proyek 1.</p>
+            <a href="#">Lihat Detail</a>
+          </article>
+          <article class="project-card">
+            <h3>Proyek 2</h3>
+            <p>Deskripsi proyek 2.</p>
+            <a href="#">Lihat Detail</a>
+          </article>
+          <article class="project-card">
+            <h3>Proyek 3</h3>
+            <p>Deskripsi proyek 3.</p>
+            <a href="#">Lihat Detail</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2>Kontak</h2>
+        <form>
+          <input type="text" placeholder="Nama" required />
+          <input type="email" placeholder="Email" required />
+          <textarea placeholder="Pesan" required></textarea>
+          <button type="submit">Kirim</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Portfolio. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
